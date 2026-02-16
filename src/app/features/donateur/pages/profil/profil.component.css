@@ -1,0 +1,84 @@
+/* Custom styles for Material components integration with Tailwind */
+::ng-deep .mat-mdc-form-field {
+  width: 100%;
+}
+
+::ng-deep .mat-mdc-select-panel {
+  max-height: 300px !important;
+}
+
+/* Smooth modal animations */
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Ensure modal appears on top */
+.fixed.inset-0.z-50 {
+  animation: modalFadeIn 0.2s ease-out;
+}
+
+/* Custom scrollbar for modal */
+.max-h-\[90vh\]::-webkit-scrollbar {
+  width: 8px;
+}
+
+.max-h-\[90vh\]::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+.max-h-\[90vh\]::-webkit-scrollbar-thumb {
+  background: var(--app-sea-blue);
+  border-radius: 4px;
+}
+
+.max-h-\[90vh\]::-webkit-scrollbar-thumb:hover {
+  background: var(--app-navy);
+}
+
+/* Ensure Material icons display correctly */
+mat-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Organisation Profile Specific Styles */
+.shadow-inner {
+  box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06);
+}
+
+.text-white {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Transition for edit mode */
+.space-y-6 {
+  transition: all 0.3s ease-in-out;
+}
+
+/* Custom focus ring for navy/blue */
+.focus\:ring-blue-500:focus {
+  --tw-ring-opacity: 1;
+  --tw-ring-color: #0077b6;
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .px-8 {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .py-10 {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
+}

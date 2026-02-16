@@ -1,0 +1,124 @@
+/* Compact Footer Design */
+.site-footer {
+  background: linear-gradient(135deg, var(--app-deep-turquoise) 0%, #00695c 100%);
+  color: #e0f2f1;
+  padding: 40px 20px 20px;
+  /* Reduced padding */
+  border-radius: 40px 40px 0 0;
+  /* Smaller radius */
+  margin-top: 60px;
+  font-size: 0.9rem;
+}
+
+.container {
+  max-width: 1000px;
+  /* Constrain width */
+  margin: 0 auto;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.5fr;
+  /* Adjusted column ratios */
+  gap: 40px;
+  align-items: start;
+}
+
+.site-footer h4 {
+  color: var(--app-peach);
+  font-size: 1rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 15px;
+  /* Tighter spacing */
+}
+
+.site-footer p {
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 10px;
+}
+
+.site-footer a {
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.8);
+  transition: color 0.3s ease;
+}
+
+.site-footer a:hover {
+  color: var(--app-peach);
+}
+
+/* Links List */
+.site-footer ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.site-footer ul li {
+  margin-bottom: 8px;
+  /* Tighter list spacing */
+}
+
+/* Social Icons */
+.social-icons {
+  display: flex;
+  gap: 12px;
+  margin-top: 5px;
+}
+
+.social-icons a {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 32px;
+  /* Smaller icons */
+  height: 32px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  color: white;
+  transition: all 0.3s ease;
+}
+
+.social-icons a:hover {
+  background-color: var(--app-peach);
+  color: var(--app-deep-turquoise);
+  transform: translateY(-2px);
+}
+
+/* Footer Bottom */
+.bottom {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  text-align: center;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* Icons in contact */
+.site-footer i,
+.site-footer mat-icon {
+  margin-right: 8px;
+  color: var(--app-peach);
+  vertical-align: middle;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 30px;
+  }
+
+  .social-icons {
+    justify-content: center;
+  }
+
+  .site-footer {
+    padding: 30px 20px 20px;
+  }
+}

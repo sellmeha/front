@@ -1,0 +1,622 @@
+/* ============================================
+   HEADER PRINCIPAL
+   ============================================ */
+.topbar {
+  background: linear-gradient(135deg, var(--app-deep-turquoise) 0%, var(--app-turquoise) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  /* Premium Turquoise Glass Style */
+  color: white;
+  padding: 12px 40px;
+  box-shadow: 0 4px 30px rgba(0, 96, 100, 0.2);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 10000 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* ============================================
+   LOGO ET TITRE
+   ============================================ */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.logo img {
+  height: 45px;
+  transition: transform 0.3s ease;
+}
+
+.logo img:hover {
+  transform: scale(1.05);
+}
+
+.brand-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: white;
+  letter-spacing: 0.5px;
+}
+
+/* ============================================
+   NAVIGATION CENTRALE
+   ============================================ */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  flex: 1;
+  justify-content: center;
+  padding: 0 20px;
+  margin-top: 3px;
+}
+
+.nav-auth {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 3px;
+}
+
+/* Liens de navigation (commun) */
+.nav a,
+.nav .nav-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 500;
+  font-size: 13px;
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  white-space: nowrap;
+}
+
+.nav a:hover,
+.nav .nav-item:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  transform: scale(1.05);
+}
+
+.nav a.active {
+  background: var(--app-peach);
+  color: var(--app-deep-turquoise);
+  font-weight: 700;
+  box-shadow: 0 4px 10px rgba(255, 204, 188, 0.4);
+}
+
+/* Navigation items matching "Se Connecter" button style */
+.nav a.nav-white {
+  background-color: white;
+  color: var(--app-deep-turquoise);
+  border: none;
+  padding: 6px 14px;
+  border-radius: 50px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.nav a.nav-white:hover {
+  background-color: var(--app-ice-white);
+  color: var(--app-turquoise);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 96, 100, 0.2);
+}
+
+.nav a.nav-white.active {
+  background-color: white;
+  color: var(--app-deep-turquoise);
+  box-shadow: 0 6px 16px rgba(0, 151, 167, 0.3);
+  border: 2px solid var(--app-deep-turquoise);
+}
+
+/* Icônes Material dans la nav */
+.nav mat-icon {
+  font-size: 20px;
+  height: 20px;
+  width: 20px;
+}
+
+/* Lien Admin direct */
+.admin-nav-link {
+  background-color: rgba(255, 255, 255, 0.2);
+  border: 1px solid white;
+  color: #fff !important;
+  font-weight: 700 !important;
+}
+
+.admin-nav-link:hover {
+  background-color: #fff !important;
+  color: var(--app-navy) !important;
+}
+
+/* ============================================
+   LIEN INSCRIPTION (visiteurs non connectés)
+   ============================================ */
+.btn-as-link {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+  outline: inherit;
+  display: inline-flex;
+  align-items: center;
+}
+
+.link-inscription {
+  font-weight: 850;
+  color: var(--app-deep-turquoise);
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  position: relative;
+  padding: 8px 14px;
+  /* Kept from original */
+  border-radius: 6px;
+  /* Kept from original */
+  cursor: pointer;
+  /* Kept from original */
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  /* Kept from original */
+  pointer-events: auto !important;
+}
+
+.link-inscription:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  border-color: white;
+  transform: translateY(-1px);
+}
+
+/* ============================================
+   BOUTON CONNEXION (visiteurs non connectés)
+   ============================================ */
+.btn-connexion {
+  background-color: white;
+  color: var(--app-deep-turquoise);
+  border: none;
+  padding: 10px 24px;
+  border-radius: 50px;
+  font-weight: 800;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: auto !important;
+}
+
+.btn-connexion:hover {
+  background-color: var(--app-ice-white);
+  color: var(--app-turquoise);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 96, 100, 0.2);
+}
+
+.btn-connexion mat-icon {
+  font-size: 18px;
+  height: 18px;
+  width: 18px;
+}
+
+
+/* ============================================
+   BOUTON DÉCONNEXION (utilisateurs connectés)
+   ============================================ */
+.btn-deconnexion {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background-color: transparent;
+  border: 2px solid white;
+  color: white;
+  padding: 7px 16px;
+  border-radius: 25px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-deconnexion:hover {
+  background-color: white;
+  color: var(--app-navy);
+  transform: translateY(-1px);
+}
+
+.btn-deconnexion mat-icon {
+  font-size: 18px;
+  height: 18px;
+  width: 18px;
+}
+
+/* ============================================
+   BOUTON "FAIRE UN DON" (à droite)
+   ============================================ */
+.don-button {
+  display: flex;
+  align-items: center;
+  margin-left: 20px;
+  flex-shrink: 0;
+}
+
+.don-button button {
+  background-color: white;
+  color: #00AEEF;
+  font-weight: 700;
+  font-size: 15px;
+  border-radius: 30px;
+  padding: 10px 22px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+  border: 2px solid white;
+  cursor: pointer;
+}
+
+.don-button button:hover {
+  background-color: #003A8F;
+  color: white;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.don-button button:hover mat-icon {
+  color: #ff4444;
+}
+
+.don-button mat-icon {
+  font-size: 22px;
+  height: 22px;
+  width: 22px;
+  color: #e53935;
+  transition: color 0.3s ease;
+}
+
+/* ============================================
+   BADGE NOTIFICATIONS
+   ============================================ */
+::ng-deep .mat-badge-content {
+  background-color: #ff4444 !important;
+  color: white !important;
+  font-weight: bold;
+  font-size: 11px;
+}
+
+/* ============================================
+   NOTIFICATION BELL
+   ============================================ */
+::ng-deep app-notification-bell {
+  display: inline-block;
+}
+
+::ng-deep app-notification-bell .notification-button {
+  color: white !important;
+}
+
+::ng-deep app-notification-bell .notification-button mat-icon {
+  color: white !important;
+  font-size: 18px !important;
+  width: 18px !important;
+  height: 18px !important;
+}
+
+/* ============================================
+   RESPONSIVE - MOBILE
+   ============================================ */
+@media (max-width: 1024px) {
+  .nav {
+    gap: 15px;
+  }
+
+  .nav a,
+  .nav .nav-item {
+    padding: 6px 10px;
+    font-size: 14px;
+  }
+
+  .brand-title {
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .topbar {
+    padding: 10px 20px;
+  }
+
+  .container {
+    flex-wrap: wrap;
+  }
+
+  .nav,
+  .nav-auth {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: #00AEEF;
+    flex-direction: column;
+    gap: 0;
+    padding: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  }
+
+  .nav.mobile-open {
+    display: flex;
+  }
+
+  .nav a,
+  .nav .nav-item {
+    width: 100%;
+    padding: 12px 15px;
+    border-radius: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .btn-connexion,
+  .btn-deconnexion {
+    width: 100%;
+    justify-content: center;
+    margin-top: 10px;
+  }
+
+  .don-button {
+    margin-left: 10px;
+  }
+
+  .don-button button {
+    padding: 8px 16px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand-title {
+    display: none;
+  }
+
+  .logo img {
+    height: 35px;
+  }
+
+  .don-button button span {
+    display: none;
+  }
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.nav.mobile-open {
+  animation: slideDown 0.3s ease;
+}
+
+/* ============================================
+   STATES - Focus pour accessibilité
+   ============================================ */
+.nav a:focus,
+.nav .nav-item:focus,
+.btn-connexion:focus,
+.btn-deconnexion:focus,
+.don-button button:focus {
+  outline: 3px solid rgba(255, 255, 255, 0.5);
+  outline-offset: 2px;
+}
+
+/* =============================================
+   DROPDOWN "MON COMPTE"
+   ============================================ */
+.account-dropdown {
+  position: relative;
+  display: inline-block;
+  z-index: 1001;
+  pointer-events: auto !important;
+  /* Pour que le dropdown s'affiche correctement */
+}
+
+.account-dropdown .dropdown-toggle {
+  /* Utilisez les styles existants de .nav-item ou affinez-les */
+  background-color: transparent;
+  /* Pas de fond par défaut */
+  border: none;
+  padding: 6px 12px;
+  /* Adapter au besoin */
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  outline: none;
+  pointer-events: auto !important;
+  z-index: 1005;
+}
+
+.account-btn {
+  min-width: 40px;
+  min-height: 40px;
+  justify-content: center;
+}
+
+.account-dropdown .dropdown-toggle mat-icon,
+.account-dropdown .dropdown-toggle img {
+  margin-top: 4px;
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+}
+
+.account-dropdown .dropdown-menu {
+  display: none;
+  position: absolute;
+  background-color: #ffffff;
+  /* Fond blanc pour le menu */
+  min-width: 200px;
+  box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+  z-index: 1001;
+  /* Au-dessus des autres éléments */
+  border-radius: 8px;
+  top: calc(100% + 10px);
+  /* Juste sous le bouton, avec un petit espace */
+  left: 50%;
+  /* Centrer sous le bouton */
+  transform: translateX(-50%);
+  /* Ajustement pour le centrage */
+  padding: 10px 0;
+  /* Padding interne */
+  animation: fadeIn 0.2s ease-out;
+  /* Animation d'apparition */
+}
+
+.account-dropdown .dropdown-menu.show {
+  display: block;
+}
+
+.account-dropdown .dropdown-menu a,
+.account-dropdown .dropdown-menu button {
+  color: #333;
+  /* Texte sombre */
+  padding: 8px 16px;
+  text-decoration: none;
+  display: flex;
+  /* Pour aligner icône et texte */
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  font-size: 13.5px;
+  transition: all 0.2s ease;
+}
+
+.account-dropdown .dropdown-menu a:hover,
+.account-dropdown .dropdown-menu button:hover {
+  background-color: #f0f0f0;
+  /* Légèrement gris au survol */
+  color: #00AEEF;
+  /* Couleur d'accentuation au survol */
+}
+
+.account-dropdown .dropdown-menu mat-icon {
+  color: #757575;
+  /* Couleur des icônes dans le dropdown */
+  font-size: 20px;
+  height: 20px;
+  width: 20px;
+}
+
+/* Nouveau style pour le bouton de déconnexion dans le dropdown (si vous utilisez cette classe) */
+.btn-deconnexion-dropdown {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: transparent;
+  border: none;
+  color: black;
+  padding: 10px 16px;
+  text-align: left;
+  width: 100%;
+  cursor: pointer;
+  font-size: 15px;
+  transition: background-color 0.2s ease;
+}
+
+.btn-deconnexion-dropdown:hover {
+  background-color: #f0f0f0;
+}
+
+.btn-deconnexion-dropdown mat-icon {
+  font-size: 18px;
+  height: 18px;
+  width: 18px;
+  color: #757575;
+  /* Couleur de l'icône dans le dropdown */
+}
+
+/* Animations (si non déjà présentes) */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) translateX(-50%);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) translateX(-50%);
+  }
+}
+
+/* Styles Responsives pour le dropdown en mobile */
+@media (max-width: 768px) {
+  .account-dropdown .dropdown-menu {
+    position: static;
+    /* Le menu devient statique en mobile */
+    transform: translateX(0);
+    /* Désactiver le centrage mobile */
+    left: 0;
+    right: 0;
+    width: 100%;
+    /* Prend toute la largeur */
+    border-radius: 0;
+    box-shadow: none;
+    background-color: #00AEEF;
+    /* S'intègre au menu mobile principal */
+    color: white;
+  }
+
+  .account-dropdown .dropdown-menu a,
+  .account-dropdown .dropdown-menu button {
+    color: white;
+    /* Texte blanc en mobile */
+    padding: 12px 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .account-dropdown .dropdown-menu a:hover,
+  .account-dropdown .dropdown-menu button:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .account-dropdown .dropdown-menu mat-icon {
+    color: white;
+    /* Icônes blanches en mobile */
+  }
+}

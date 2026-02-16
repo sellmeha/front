@@ -1,0 +1,214 @@
+<div
+  class="min-h-screen bg-[conic-gradient(at_top_right,_var(--tw-gradient-stops))] from-slate-100 via-teal-50/20 to-slate-100 py-32 px-6 relative overflow-hidden">
+
+  <!-- Atmosphere Elements -->
+  <div class="absolute top-0 right-0 w-[800px] h-[800px] bg-teal-400/5 blur-[150px] rounded-full pointer-events-none">
+  </div>
+  <div class="absolute bottom-0 left-0 w-[600px] h-[600px] bg-pink-400/5 blur-[150px] rounded-full pointer-events-none">
+  </div>
+
+  <div class="max-w-4xl mx-auto relative z-10">
+    <!-- Hero Header -->
+    <header class="text-center mb-16 animate-fadeInUp">
+      <div
+        class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-teal-100 text-teal-700 text-[10px] font-black uppercase tracking-[0.2em] mb-6">
+        Action Solidaire
+      </div>
+      <h1 class="text-4xl md:text-6xl font-black text-slate-900 tracking-tighter leading-tight mb-6">
+        Faites un Don, <span class="text-teal-600">Changez une Vie<span class="text-slate-900">.</span></span>
+      </h1>
+      <p class="text-slate-500 font-bold text-lg max-w-2xl mx-auto italic">
+        " Votre contribution est le moteur de notre impact sur le terrain. "
+      </p>
+    </header>
+
+    <!-- Main Card -->
+    <div class="bg-white rounded-[4rem] shadow-2xl shadow-teal-900/5 border border-slate-100 overflow-hidden">
+      <!-- Card Banner -->
+      <div class="bg-gradient-to-r from-teal-600 to-emerald-500 p-10 text-white flex items-center justify-between">
+        <div class="flex items-center gap-6">
+          <div
+            class="w-16 h-16 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center text-white border border-white/30 shadow-lg">
+            <mat-icon class="!text-3xl">card_giftcard</mat-icon>
+          </div>
+          <div>
+            <h2 class="text-2xl font-black tracking-tight">Formulaire de Contribution</h2>
+            <p class="text-teal-50 font-bold text-xs uppercase tracking-widest opacity-80 mt-1">Étape de paiement
+              sécurisée</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form Body -->
+      <form [formGroup]="donForm" (ngSubmit)="onSubmit()" class="p-12 md:p-16 space-y-12">
+
+        <!-- Section: Identité -->
+        <div class="space-y-8">
+          <div class="flex items-center gap-4 mb-4 pb-4 border-b border-slate-50">
+            <mat-icon class="text-teal-600">person_outline</mat-icon>
+            <h3 class="text-sm font-black text-slate-900 uppercase tracking-widest">Informations Donateur</h3>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="flex flex-col gap-2">
+              <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">Prénom <span
+                  class="text-pink-500">*</span></label>
+              <input type="text" formControlName="prenom"
+                class="w-full bg-slate-50 border-2 border-slate-50 focus:border-teal-600 focus:bg-white p-4 rounded-2xl font-black text-slate-800 outline-none transition-all text-sm"
+                placeholder="Votre prénom">
+            </div>
+            <div class="flex flex-col gap-2">
+              <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">Nom <span
+                  class="text-pink-500">*</span></label>
+              <input type="text" formControlName="nom"
+                class="w-full bg-slate-50 border-2 border-slate-50 focus:border-teal-600 focus:bg-white p-4 rounded-2xl font-black text-slate-800 outline-none transition-all text-sm"
+                placeholder="Votre nom">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="flex flex-col gap-2">
+              <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">Email <span
+                  class="text-pink-500">*</span></label>
+              <input type="email" formControlName="email"
+                class="w-full bg-slate-50 border-2 border-slate-50 focus:border-teal-600 focus:bg-white p-4 rounded-2xl font-black text-slate-800 outline-none transition-all text-sm"
+                placeholder="contact@exemple.com">
+            </div>
+            <div class="flex flex-col gap-2">
+              <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">Téléphone</label>
+              <input type="tel" formControlName="telephone"
+                class="w-full bg-slate-50 border-2 border-slate-50 focus:border-teal-600 focus:bg-white p-4 rounded-2xl font-black text-slate-800 outline-none transition-all text-sm"
+                placeholder="+222 ...">
+            </div>
+          </div>
+        </div>
+
+        <!-- Section: Destination -->
+        <div class="space-y-8">
+          <div class="flex items-center gap-4 mb-4 pb-4 border-b border-slate-50">
+            <mat-icon class="text-teal-600">track_changes</mat-icon>
+            <h3 class="text-sm font-black text-slate-900 uppercase tracking-widest">Cible du Don</h3>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <label class="relative cursor-pointer group hover:scale-[1.02] transition-all">
+              <input type="radio" formControlName="donTargetType" value="organisation" class="peer hidden">
+              <div
+                class="p-6 rounded-3xl bg-slate-50 border-4 border-transparent peer-checked:border-teal-600 peer-checked:bg-white transition-all shadow-sm">
+                <mat-icon class="text-teal-600 mb-2">business</mat-icon>
+                <p class="text-[11px] font-black text-slate-900 uppercase">Organisation</p>
+                <p class="text-[9px] font-bold text-slate-400 mt-1 uppercase">Don Direct</p>
+              </div>
+            </label>
+            <label class="relative cursor-pointer group hover:scale-[1.02] transition-all">
+              <input type="radio" formControlName="donTargetType" value="projet" class="peer hidden">
+              <div
+                class="p-6 rounded-3xl bg-slate-50 border-4 border-transparent peer-checked:border-teal-600 peer-checked:bg-white transition-all shadow-sm">
+                <mat-icon class="text-teal-600 mb-2">hub</mat-icon>
+                <p class="text-[11px] font-black text-slate-900 uppercase">Projet</p>
+                <p class="text-[9px] font-bold text-slate-400 mt-1 uppercase">Action Ciblée</p>
+              </div>
+            </label>
+            <label class="relative cursor-pointer group hover:scale-[1.02] transition-all">
+              <input type="radio" formControlName="donTargetType" value="activite" class="peer hidden">
+              <div
+                class="p-6 rounded-3xl bg-slate-50 border-4 border-transparent peer-checked:border-teal-600 peer-checked:bg-white transition-all shadow-sm">
+                <mat-icon class="text-teal-600 mb-2">stars</mat-icon>
+                <p class="text-[11px] font-black text-slate-900 uppercase">Activité</p>
+                <p class="text-[9px] font-bold text-slate-400 mt-1 uppercase">Événementiel</p>
+              </div>
+            </label>
+          </div>
+
+          <!-- Multi-Conditional Select -->
+          <div class="animate-fadeIn" *ngIf="donForm.get('donTargetType')?.value">
+            <div class="flex flex-col gap-2">
+              <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">
+                Séléctionner {{ donForm.get('donTargetType')?.value === 'organisation' ? 'une structure' :
+                (donForm.get('donTargetType')?.value === 'projet' ? 'un programme' : 'un événement') }}
+              </label>
+
+              <select *ngIf="donForm.get('donTargetType')?.value === 'organisation'" formControlName="organisationId"
+                class="w-full bg-slate-50 border-2 border-slate-50 focus:border-teal-600 focus:bg-white p-4 rounded-2xl font-black text-slate-800 outline-none transition-all text-sm appearance-none">
+                <option [value]="null">Séléctionnez votre cible...</option>
+                <option *ngFor="let org of organisations" [value]="org.id">{{ org.nom }}</option>
+              </select>
+
+              <select *ngIf="donForm.get('donTargetType')?.value === 'projet'" formControlName="projetId"
+                class="w-full bg-slate-50 border-2 border-slate-50 focus:border-teal-600 focus:bg-white p-4 rounded-2xl font-black text-slate-800 outline-none transition-all text-sm appearance-none">
+                <option [value]="null">Séléctionnez un projet actif...</option>
+                <option *ngFor="let projet of projets" [value]="projet.id">{{ projet.titre }}</option>
+              </select>
+
+              <select *ngIf="donForm.get('donTargetType')?.value === 'activite'" formControlName="activiteId"
+                class="w-full bg-slate-50 border-2 border-slate-50 focus:border-teal-600 focus:bg-white p-4 rounded-2xl font-black text-slate-800 outline-none transition-all text-sm appearance-none">
+                <option [value]="null">Séléctionnez une activité...</option>
+                <option *ngFor="let activite of activites" [value]="activite.id">{{ activite.titre }}</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section: Montant -->
+        <div class="space-y-8">
+          <div class="flex items-center gap-4 mb-4 pb-4 border-b border-slate-50">
+            <mat-icon class="text-teal-600">payments</mat-icon>
+            <h3 class="text-sm font-black text-slate-900 uppercase tracking-widest">Détails Financiers</h3>
+          </div>
+
+          <div class="space-y-2">
+            <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">Montant de la
+              Contribution (MRU) <span class="text-pink-500">*</span></label>
+            <div class="relative group">
+              <span
+                class="absolute left-6 top-1/2 -translate-y-1/2 text-2xl font-black text-slate-300 group-focus-within:text-teal-600 transition-colors">MRU</span>
+              <input type="number" formControlName="montant"
+                class="w-full bg-slate-50 border-2 border-slate-50 focus:border-teal-600 focus:bg-white p-8 pl-24 rounded-[2.5rem] font-black text-4xl text-slate-900 outline-none transition-all tracking-tighter"
+                placeholder="0.00">
+            </div>
+            <div *ngIf="remainingBudget !== null"
+              class="mt-2 text-[9px] font-black text-teal-600 uppercase tracking-[0.2em] animate-pulse">
+              Budget Restant : {{ remainingBudget | number:'1.0-0' }} MRU
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="flex flex-col gap-4">
+              <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">Type
+                d'Engagement</label>
+              <select formControlName="typeDon"
+                class="w-full bg-slate-50 border-2 border-slate-50 focus:border-teal-600 focus:bg-white p-4 rounded-2xl font-black text-slate-800 outline-none transition-all text-sm appearance-none">
+                <option value="ponctuel">Ponctuel (Don Unique)</option>
+                <option value="regulier">Régulier (Abonnement)</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-4">
+              <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">Mode de
+                Règlement</label>
+              <select formControlName="modePaiement"
+                class="w-full bg-slate-50 border-2 border-slate-50 focus:border-teal-600 focus:bg-white p-4 rounded-2xl font-black text-slate-800 outline-none transition-all text-sm appearance-none">
+                <option value="carte">Carte Bancaire (Sécurisé)</option>
+                <option value="virement">Virement Bancaire (Professionnel)</option>
+                <option value="especes">Espèces (Dépôt Direct)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Submit Section -->
+        <div class="pt-12 border-t border-slate-100 flex flex-col items-center gap-6">
+          <button type="submit" [disabled]="donForm.invalid || loading"
+            class="w-full py-6 rounded-3xl bg-slate-900 text-white font-black text-sm uppercase tracking-[0.2em] shadow-2xl hover:bg-teal-600 transition-all flex items-center justify-center gap-4 group disabled:opacity-30 disabled:cursor-not-allowed">
+            <mat-spinner *ngIf="loading" diameter="20" color="accent"></mat-spinner>
+            <mat-icon *ngIf="!loading" class="group-hover:rotate-12 transition-transform">favorite</mat-icon>
+            {{ loading ? 'Synchronisation...' : 'Confirmer ma Contribution' }}
+          </button>
+          <p class="text-[9px] font-black text-slate-400 uppercase tracking-[0.3em] flex items-center gap-2">
+            <mat-icon class="!text-xs h-4 w-4">lock</mat-icon> Infrastructure Sécurisée & 100% Chiffrée
+          </p>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>

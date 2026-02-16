@@ -1,0 +1,157 @@
+.historique-page {
+    padding: 40px 0;
+    min-height: 70vh;
+    background-color: var(--app-ice-white);
+}
+
+.header-section {
+    margin-bottom: 30px;
+}
+
+.header-section h1 {
+    font-size: 2rem;
+    color: var(--app-navy);
+    margin-bottom: 10px;
+}
+
+.header-section p {
+    color: var(--app-sea-blue);
+}
+
+.loading-state,
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(10, 25, 47, 0.1);
+    text-align: center;
+    border: 1px solid var(--berry-border);
+}
+
+.empty-state mat-icon {
+    font-size: 64px;
+    width: 64px;
+    height: 64px;
+    color: var(--app-cold-blue);
+    margin-bottom: 20px;
+}
+
+.table-container {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(10, 25, 47, 0.1);
+    overflow: hidden;
+    border: 1px solid var(--berry-border);
+}
+
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.history-table th {
+    background-color: var(--app-cold-blue);
+    padding: 15px 20px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--app-navy);
+    border-bottom: 2px solid var(--berry-border);
+}
+
+.history-table td {
+    padding: 15px 20px;
+    border-bottom: 1px solid var(--app-cold-blue);
+    vertical-align: middle;
+}
+
+.history-table tr:hover {
+    background-color: rgba(0, 119, 182, 0.05);
+}
+
+.date-cell {
+    color: var(--app-sea-blue);
+    font-weight: 500;
+}
+
+.badge {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.badge-finance {
+    background-color: rgba(10, 25, 47, 0.1);
+    color: var(--app-navy);
+}
+
+.badge-nature {
+    background-color: rgba(0, 128, 128, 0.1);
+    color: var(--app-teal);
+}
+
+.badge-event {
+    background-color: rgba(0, 48, 73, 0.1);
+    color: var(--app-deep-ocean);
+}
+
+.badge-parrainage {
+    background-color: rgba(0, 128, 128, 0.05);
+    color: var(--app-teal);
+}
+
+.badge-default {
+    background-color: #f5f5f5;
+    color: #616161;
+}
+
+.main-detail {
+    font-weight: 600;
+    color: var(--app-navy);
+}
+
+.sub-detail {
+    font-size: 0.85rem;
+    color: var(--app-sea-blue);
+    margin-top: 2px;
+}
+
+.value-cell {
+    text-align: right;
+    font-weight: 600;
+}
+
+.amount {
+    color: var(--app-navy);
+}
+
+.quantity {
+    color: var(--app-sea-blue);
+}
+
+.beneficiaries {
+    color: var(--app-deep-ocean);
+}
+
+.btn-cta {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 30px;
+    background-color: var(--app-navy);
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-cta:hover {
+    background-color: var(--app-sea-blue);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(10, 25, 47, 0.2);
+}

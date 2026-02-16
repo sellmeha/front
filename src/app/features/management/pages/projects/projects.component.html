@@ -1,0 +1,118 @@
+<div
+    class="min-h-screen bg-[conic-gradient(at_top_right,_var(--tw-gradient-stops))] from-slate-100 via-teal-50/20 to-slate-100 py-10 px-6 relative overflow-hidden">
+
+    <!-- Decorative Orbs -->
+    <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-teal-400/5 blur-[100px] rounded-full pointer-events-none">
+    </div>
+    <div
+        class="absolute bottom-0 left-0 w-[400px] h-[400px] bg-pink-400/5 blur-[100px] rounded-full pointer-events-none">
+    </div>
+
+    <div class="max-w-6xl mx-auto relative z-10">
+        <!-- Page Header -->
+        <div class="mb-10 flex items-center justify-between">
+            <div class="flex items-center gap-6">
+                <div class="w-14 h-14 rounded-2xl bg-white shadow-xl flex items-center justify-center text-teal-600">
+                    <mat-icon class="!text-3xl">hub</mat-icon>
+                </div>
+                <div>
+                    <h1 class="text-3xl font-black text-slate-900 tracking-tight">Répertoire des <span
+                            class="text-teal-600">Projets</span></h1>
+                    <p class="text-slate-400 font-bold mt-1 uppercase tracking-widest text-[10px]">Gestion des campagnes
+                        d'impact</p>
+                </div>
+            </div>
+            <button mat-flat-button color="primary" routerLink="/management/project/new"
+                class="!rounded-2xl !bg-teal-600 !text-white !px-8 !py-6 !font-black !shadow-xl hover:!scale-105 transition-all">
+                <mat-icon class="mr-2">add_circle</mat-icon> Lancer un Projet
+            </button>
+        </div>
+
+        <!-- Loading State -->
+        <div *ngIf="loading"
+            class="flex flex-col items-center justify-center py-20 bg-white/40 backdrop-blur-md rounded-[3rem] border border-white">
+            <mat-spinner diameter="50" color="accent"></mat-spinner>
+            <p class="mt-4 font-black text-slate-900 uppercase tracking-tighter text-sm">Synchronisation des archives...
+            </p>
+        </div>
+
+        <!-- Empty State -->
+        <div *ngIf="!loading && projets.length === 0"
+            class="flex flex-col items-center justify-center py-20 bg-white/40 backdrop-blur-md rounded-[3rem] border border-white shadow-2xl">
+            <div class="w-24 h-24 rounded-full bg-slate-50 flex items-center justify-center mb-6">
+                <mat-icon class="!text-5xl text-teal-100">folder_open</mat-icon>
+            </div>
+            <h3 class="text-2xl font-black text-slate-800">Aucun projet actif</h3>
+            <p class="text-slate-400 font-bold text-sm mt-2 max-w-sm text-center">Votre organisation ne supervise aucun
+                projet pour le moment. Commencez votre mission dès maintenant.</p>
+            <button mat-flat-button color="primary" routerLink="/management/project/new"
+                class="mt-8 !rounded-2xl !bg-teal-600 !px-8 !py-5 font-black hover:!scale-105 transition-transform shadow-lg shadow-teal-200">
+                Créer mon premier projet
+            </button>
+        </div>
+
+        <!-- Projects Grid -->
+        <div *ngIf="!loading && projets.length > 0" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div class="group relative bg-white rounded-[2.5rem] shadow-xl shadow-slate-200/50 border border-slate-100 overflow-hidden transform hover:-translate-y-2 transition-all duration-300"
+                *ngFor="let projet of projets">
+
+                <!-- Status Badge Overlay -->
+                <div class="absolute top-4 right-4 z-20">
+                    <span [ngClass]="{
+                        'bg-teal-500 text-white shadow-teal-200': projet.statut === 'ACTIF' || projet.statut === 'OUVERT',
+                        'bg-slate-800 text-white shadow-slate-300': projet.statut === 'TERMINE' || projet.statut === 'FERME',
+                        'bg-amber-500 text-white shadow-amber-200': projet.statut === 'ATTENTE' || projet.statut === 'BROUILLON'
+                    }" class="px-4 py-1.5 rounded-full font-black text-[9px] uppercase tracking-widest shadow-lg">
+                        {{ projet.statut }}
+                    </span>
+                </div>
+
+                <!-- Card Hero (Image/Icon) -->
+                <div class="h-48 relative overflow-hidden bg-slate-50">
+                    <img *ngIf="projet.image" [src]="getProjectImageUrl(projet.image)" [alt]="projet.titre"
+                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div *ngIf="!projet.image"
+                        class="w-full h-full flex items-center justify-center text-teal-100 italic">
+                        <mat-icon class="!text-7xl">camera_enhance</mat-icon>
+                    </div>
+                    <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-white to-transparent"></div>
+                </div>
+
+                <!-- Content Area -->
+                <div class="p-8 pb-32 relative">
+                    <h3
+                        class="text-lg font-black text-slate-800 mb-3 tracking-tight group-hover:text-teal-600 transition-colors">
+                        {{ projet.titre }}</h3>
+                    <p class="text-slate-400 font-bold text-xs line-clamp-2 leading-relaxed mb-6 h-10">{{
+                        projet.description }}</p>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-slate-50 p-3 rounded-2xl flex flex-col gap-1">
+                            <span class="text-[9px] font-black text-slate-400 uppercase tracking-wider">Objectif</span>
+                            <span class="text-xs font-black text-teal-600">{{ projet.objectifFinancier | number:'1.0-0'
+                                }} MRU</span>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded-2xl flex flex-col gap-1">
+                            <span class="text-[9px] font-black text-slate-400 uppercase tracking-wider">Échéance</span>
+                            <span class="text-xs font-black text-slate-600">{{ projet.dateFin | date:'MMM yyyy'
+                                }}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fixed Action Bar -->
+                <div
+                    class="absolute inset-x-0 bottom-0 p-6 bg-slate-50/50 backdrop-blur-sm border-t border-slate-100 flex items-center justify-between">
+                    <button mat-flat-button [routerLink]="['/management/project/edit', projet.id]"
+                        class="!min-w-0 !px-6 !py-2 !rounded-xl !bg-white !text-teal-600 !font-black !text-xs !shadow-sm hover:!bg-teal-600 hover:!text-white transition-all">
+                        Modifier
+                    </button>
+                    <button mat-icon-button (click)="deleteProjet(projet.id!)"
+                        class="!text-pink-100 hover:!text-pink-600 transition-colors">
+                        <mat-icon>delete_forever</mat-icon>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

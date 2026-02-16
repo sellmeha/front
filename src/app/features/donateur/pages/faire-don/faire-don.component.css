@@ -1,0 +1,67 @@
+.faire-don .hero {
+  background: #e6f0fa;
+  padding: 40px 0;
+  text-align: center;
+}
+.hero h1 {
+  color: #0b67b2;
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+.hero p {
+  color: #33475b;
+  font-size: 1.1rem;
+}
+
+.don-form-section {
+  padding: 40px 0;
+}
+.don-form {
+  max-width: 500px;
+  margin: auto;
+  background: white;
+  padding: 28px;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(11,103,178,0.08);
+}
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 16px;
+}
+.form-group label {
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #073d6a;
+}
+.form-group input,
+.form-group textarea {
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+.radio-group {
+  display: flex;
+  gap: 20px;
+}
+.radio-group label {
+  font-weight: 500;
+}
+.btn-cta {
+  background: #0b67b2;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+}
+.btn-cta:hover {
+  background: #094a86;
+}
+
+@media (max-width: 600px) {
+  .don-form { padding: 20px; }
+  .radio-group { flex-direction: column; gap: 8px; }
+}

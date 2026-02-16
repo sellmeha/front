@@ -1,1 +1,685 @@
 /* You can add global styles to this file, and also import other style files */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  padding-top: 80px;
+  background-color: var(--app-ice-white);
+  color: var(--app-navy);
+  /* Space for fixed navbar */
+}
+
+/* Fix for Dialogflow Messenger not blocking interactions */
+df-messenger {
+  position: fixed !important;
+  bottom: 20px !important;
+  right: 20px !important;
+  z-index: 999 !important;
+  pointer-events: auto !important;
+}
+
+/* Ensure buttons and interactive elements are clickable */
+button,
+a,
+[routerlink],
+input,
+select,
+textarea {
+  pointer-events: auto !important;
+  position: relative;
+  z-index: 1;
+}
+
+/* Prevent any overlay from blocking clicks */
+* {
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+}
+
+/* Ensure router-outlet content is interactive */
+router-outlet~* {
+  pointer-events: auto !important;
+}
+
+/* Additional fix: Ensure app-root and all its children are interactive */
+app-root,
+app-root * {
+  pointer-events: auto !important;
+}
+
+/* Fix for any Material overlay that might be blocking */
+.cdk-overlay-container {
+  pointer-events: none !important;
+}
+
+.cdk-overlay-backdrop {
+  pointer-events: auto !important;
+}
+
+/* Ensure Material buttons are clickable */
+.mat-mdc-button,
+.mat-mdc-raised-button,
+.mat-mdc-unelevated-button {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+}
+
+/* ========================================
+   COLD SEA DESIGN SYSTEM - GLOBAL STYLES
+   ======================================== */
+
+/* New Oceanic Palette */
+/* Modern/Natural Hybrid Palette: Deep Turquoise & Soft Peach */
+:root {
+  --app-navy: #37474f;
+  --app-turquoise: #26c6da;
+  --app-deep-turquoise: #0097a7;
+  --app-sea-blue: var(--app-turquoise);
+  --app-cold-blue: #e0f7fa;
+  --app-peach: #ffe0b2;
+  /* Lightened Peach per user request */
+  --app-dark-peach: #ffccbc;
+  --app-grey: #90a4ae;
+  --app-light-grey: #cfd8dc;
+  --app-ice-white: #f8fafc;
+
+  /* Organic/Tech Shadow & Radius Tokens */
+  --radius-organic: 32px;
+  --radius-pill: 50px;
+  --shadow-premium: 0 20px 50px rgba(0, 96, 100, 0.08);
+  --shadow-tech: 0 5px 15px rgba(0, 0, 0, 0.05);
+
+  --berry-primary-start: var(--app-deep-turquoise);
+  --berry-primary-end: var(--app-turquoise);
+  --berry-secondary-start: var(--app-peach);
+  --berry-secondary-end: var(--app-deep-turquoise);
+  --berry-success-start: var(--app-turquoise);
+  --berry-success-end: var(--app-deep-turquoise);
+  --berry-danger-start: #f28b82;
+  --berry-danger-end: #d93025;
+  --berry-warning-start: #fdd663;
+  --berry-warning-end: #f9ab00;
+  --berry-info-start: var(--app-turquoise);
+  --berry-info-end: var(--app-navy);
+
+  --berry-text-primary: var(--app-deep-turquoise);
+  --berry-text-secondary: var(--app-turquoise);
+  --berry-text-muted: var(--app-grey);
+  --berry-border: rgba(0, 96, 100, 0.06);
+  --berry-bg-light: #fefefe;
+  --berry-bg-card: #ffffff;
+}
+
+/* Super-Glass Utilities */
+.glass-card {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: var(--shadow-premium);
+  border-radius: var(--radius-organic);
+}
+
+.glass-header {
+  background: rgba(0, 96, 100, 0.85);
+  /* Deep Turquoise Translucent */
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Smooth Scroll Behaviour */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: radial-gradient(circle at top right, #f8fafc, #e0f7fa 100%);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* ========================================
+   MATERIAL FORM FIELDS
+   ======================================== */
+
+/* Form Field Containers */
+::ng-deep .mat-mdc-form-field {
+  width: 100%;
+  margin-bottom: 1rem !important;
+}
+
+::ng-deep .mat-mdc-text-field-wrapper {
+  background: white !important;
+  border-radius: 12px !important;
+  border: 2px solid var(--berry-border) !important;
+  transition: all 0.3s ease !important;
+  padding: 4px !important;
+}
+
+::ng-deep .mat-mdc-form-field:hover .mat-mdc-text-field-wrapper {
+  border-color: var(--berry-primary-start) !important;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.1) !important;
+}
+
+::ng-deep .mat-mdc-form-field.mat-focused .mat-mdc-text-field-wrapper {
+  border-color: var(--berry-primary-start) !important;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1) !important;
+}
+
+/* Input Fields */
+::ng-deep .mat-mdc-input-element {
+  color: var(--berry-text-primary) !important;
+  font-size: 0.95rem !important;
+  padding: 0.75rem 1rem !important;
+}
+
+::ng-deep .mat-mdc-input-element::placeholder {
+  color: var(--berry-text-muted) !important;
+  opacity: 0.7 !important;
+}
+
+/* Labels */
+::ng-deep .mat-mdc-form-field-label,
+::ng-deep .mat-mdc-floating-label {
+  color: var(--berry-text-secondary) !important;
+  font-weight: 500 !important;
+}
+
+::ng-deep .mat-mdc-form-field.mat-focused .mat-mdc-form-field-label,
+::ng-deep .mat-mdc-floating-label {
+  color: var(--berry-primary-start) !important;
+}
+
+/* ========================================
+   MATERIAL BUTTONS
+   ======================================== */
+
+/* Primary Buttons */
+::ng-deep .mat-mdc-raised-button.mat-primary {
+  background: linear-gradient(135deg, var(--berry-primary-start) 0%, var(--berry-primary-end) 100%) !important;
+  color: white !important;
+  border-radius: 10px !important;
+  padding: 0.75rem 1.5rem !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3) !important;
+  transition: all 0.3s ease !important;
+}
+
+::ng-deep .mat-mdc-raised-button.mat-primary:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4) !important;
+}
+
+/* Accent Buttons */
+::ng-deep .mat-mdc-raised-button.mat-accent {
+  background: linear-gradient(135deg, var(--berry-secondary-start) 0%, var(--berry-secondary-end) 100%) !important;
+  color: white !important;
+  border-radius: 10px !important;
+  padding: 0.75rem 1.5rem !important;
+  font-weight: 600 !important;
+  box-shadow: 0 4px 12px rgba(240, 147, 251, 0.3) !important;
+  transition: all 0.3s ease !important;
+}
+
+::ng-deep .mat-mdc-raised-button.mat-accent:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 20px rgba(240, 147, 251, 0.4) !important;
+}
+
+/* Warn/Danger Buttons */
+::ng-deep .mat-mdc-raised-button.mat-warn {
+  background: linear-gradient(135deg, var(--berry-danger-start) 0%, var(--berry-danger-end) 100%) !important;
+  color: white !important;
+  border-radius: 10px !important;
+  padding: 0.75rem 1.5rem !important;
+  font-weight: 600 !important;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3) !important;
+  transition: all 0.3s ease !important;
+}
+
+::ng-deep .mat-mdc-raised-button.mat-warn:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4) !important;
+}
+
+/* Flat Buttons */
+::ng-deep .mat-mdc-button {
+  border-radius: 8px !important;
+  font-weight: 500 !important;
+  transition: all 0.2s ease !important;
+}
+
+::ng-deep .mat-mdc-button:hover {
+  background: rgba(102, 126, 234, 0.1) !important;
+}
+
+/* Icon Buttons */
+::ng-deep .mat-mdc-icon-button {
+  border-radius: 10px !important;
+  transition: all 0.2s ease !important;
+}
+
+::ng-deep .mat-mdc-icon-button:hover {
+  background: rgba(102, 126, 234, 0.1) !important;
+  transform: scale(1.05) !important;
+}
+
+/* ========================================
+   MATERIAL TABLES
+   ======================================== */
+
+::ng-deep .mat-mdc-table {
+  background: white !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+}
+
+::ng-deep .mat-mdc-header-row {
+  background: var(--berry-bg-light) !important;
+  border-bottom: 2px solid var(--berry-border) !important;
+}
+
+::ng-deep .mat-mdc-header-cell {
+  font-weight: 600 !important;
+  color: var(--berry-text-secondary) !important;
+  font-size: 0.875rem !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+  padding: 1.25rem 1rem !important;
+}
+
+::ng-deep .mat-mdc-row {
+  border-bottom: 1px solid #f1f5f9 !important;
+  transition: all 0.2s ease !important;
+}
+
+::ng-deep .mat-mdc-row:hover {
+  background: var(--berry-bg-light) !important;
+  transform: scale(1.005) !important;
+}
+
+::ng-deep .mat-mdc-cell {
+  padding: 1.25rem 1rem !important;
+  color: var(--berry-text-primary) !important;
+  font-size: 0.95rem !important;
+}
+
+/* ========================================
+   MATERIAL CARDS
+   ======================================== */
+
+::ng-deep .mat-mdc-card {
+  border-radius: 16px !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+  border: 1px solid var(--berry-border) !important;
+  transition: all 0.3s ease !important;
+}
+
+::ng-deep .mat-mdc-card:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12) !important;
+  transform: translateY(-2px) !important;
+}
+
+::ng-deep .mat-mdc-card-header {
+  background: linear-gradient(to right, var(--berry-bg-light), #f0f9ff) !important;
+  border-bottom: 1px solid var(--berry-border) !important;
+  border-radius: 16px 16px 0 0 !important;
+  padding: 1.5rem !important;
+}
+
+::ng-deep .mat-mdc-card-title {
+  color: var(--berry-text-primary) !important;
+  font-weight: 700 !important;
+  font-size: 1.25rem !important;
+  margin-bottom: 0.5rem !important;
+}
+
+::ng-deep .mat-mdc-card-subtitle {
+  color: var(--berry-text-secondary) !important;
+  font-size: 0.875rem !important;
+}
+
+::ng-deep .mat-mdc-card-content {
+  padding: 1.5rem !important;
+}
+
+/* ========================================
+   MATERIAL CHIPS
+   ======================================== */
+
+::ng-deep .mat-mdc-chip {
+  border-radius: 8px !important;
+  font-weight: 500 !important;
+  padding: 0.5rem 1rem !important;
+  transition: all 0.2s ease !important;
+}
+
+::ng-deep .mat-mdc-chip.mat-primary {
+  background: linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%) !important;
+  color: #7c3aed !important;
+}
+
+::ng-deep .mat-mdc-chip.mat-accent {
+  background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%) !important;
+  color: #db2777 !important;
+}
+
+/* ========================================
+   MATERIAL SELECT
+   ======================================== */
+
+::ng-deep .mat-mdc-select {
+  border-radius: 10px !important;
+}
+
+::ng-deep .mat-mdc-select-trigger {
+  padding: 0.75rem 1rem !important;
+}
+
+::ng-deep .mat-mdc-select-value {
+  color: var(--berry-text-primary) !important;
+  font-weight: 500 !important;
+}
+
+::ng-deep .mat-mdc-select-arrow {
+  color: var(--berry-primary-start) !important;
+}
+
+/* ========================================
+   MATERIAL ICONS
+   ======================================== */
+
+::ng-deep .mat-icon {
+  color: var(--berry-primary-start) !important;
+}
+
+::ng-deep .mat-icon.success {
+  color: var(--berry-success-start) !important;
+}
+
+::ng-deep .mat-icon.danger {
+  color: var(--berry-danger-start) !important;
+}
+
+::ng-deep .mat-icon.warning {
+  color: var(--berry-warning-start) !important;
+}
+
+::ng-deep .mat-icon.info {
+  color: var(--berry-info-start) !important;
+}
+
+/* ========================================
+   MATERIAL PROGRESS SPINNER
+   ======================================== */
+
+::ng-deep .mat-mdc-progress-spinner circle {
+  stroke: var(--berry-primary-start) !important;
+}
+
+/* ========================================
+   MATERIAL DIALOG
+   ======================================== */
+
+::ng-deep .mat-mdc-dialog-container {
+  border-radius: 16px !important;
+  padding: 0 !important;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3) !important;
+}
+
+::ng-deep .mat-mdc-dialog-title {
+  background: linear-gradient(135deg, var(--berry-primary-start) 0%, var(--berry-primary-end) 100%) !important;
+  color: white !important;
+  padding: 1.5rem 2rem !important;
+  margin: 0 !important;
+  font-weight: 700 !important;
+  border-radius: 16px 16px 0 0 !important;
+}
+
+::ng-deep .mat-mdc-dialog-content {
+  padding: 2rem !important;
+  color: var(--berry-text-primary) !important;
+}
+
+::ng-deep .mat-mdc-dialog-actions {
+  padding: 1rem 2rem 2rem !important;
+  gap: 1rem !important;
+}
+
+/* ========================================
+   MATERIAL SNACKBAR
+   ======================================== */
+
+::ng-deep .mat-mdc-snack-bar-container {
+  border-radius: 12px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15) !important;
+}
+
+::ng-deep .mat-mdc-simple-snackbar {
+  font-weight: 500 !important;
+}
+
+/* ========================================
+   CUSTOM BERRY UTILITY CLASSES
+   ======================================== */
+
+.berry-gradient-primary {
+  background: linear-gradient(135deg, var(--berry-primary-start) 0%, var(--berry-primary-end) 100%);
+}
+
+.berry-gradient-secondary {
+  background: linear-gradient(135deg, var(--berry-secondary-start) 0%, var(--berry-secondary-end) 100%);
+}
+
+.berry-gradient-success {
+  background: linear-gradient(135deg, var(--berry-success-start) 0%, var(--berry-success-end) 100%);
+}
+
+.berry-gradient-danger {
+  background: linear-gradient(135deg, var(--berry-danger-start) 0%, var(--berry-danger-end) 100%);
+}
+
+.berry-card {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border: 1px solid var(--berry-border);
+  padding: 2rem;
+  transition: all 0.3s ease;
+}
+
+.berry-card:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  transform: translateY(-2px);
+}
+
+.berry-text-gradient {
+  background: linear-gradient(135deg, var(--berry-primary-start) 0%, var(--berry-primary-end) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ========================================
+   PREMIUM ANIMATIONS & PERFORMANCE
+   ======================================== */
+
+@keyframes blob {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+
+  33% {
+    transform: translate(30px, -50px) scale(1.1);
+  }
+
+  66% {
+    transform: translate(-20px, 20px) scale(0.9);
+  }
+
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes shake {
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(-5px);
+  }
+
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+.animate-blob {
+  animation: blob 7s infinite;
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+.animate-fadeInUp {
+  animation: fadeInUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-fadeInLeft {
+  animation: fadeInLeft 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-fadeInRight {
+  animation: fadeInRight 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-slideUp {
+  animation: slideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-shake {
+  animation: shake 0.4s ease-in-out;
+}
+
+.animation-delay-2000 {
+  animation-delay: 2s;
+}
+
+.animate-bounce-slow {
+  animation: bounce 3s infinite;
+}
+
+@keyframes bounce {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Performance Enhancements for Glassmorphism */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.glass-card,
+.backdrop-blur-md,
+.backdrop-blur-xl {
+  will-change: transform, opacity;
+  transform: translateZ(0);
+  /* Force GPU acceleration */
+}
+
+/* Custom Scrollbar Premium */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--app-ice-white);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cfd8dc;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--app-turquoise);
+}

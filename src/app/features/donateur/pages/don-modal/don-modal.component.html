@@ -1,0 +1,68 @@
+<div class="don-container">
+  <h2 class="title">
+    <mat-icon class="don-icon">lock</mat-icon>
+    Votre don sécurisé
+  </h2>
+  <p class="intro">
+    Soutenez nos actions caritatives grâce à votre don. Chaque geste compte 🤝
+  </p>
+  <form [formGroup]="donForm" (ngSubmit)="validerDon()">
+
+    <div class="form-group">
+      <label>Nom :</label>
+      <input formControlName="nom" placeholder="Votre nom" />
+    </div>
+
+    <div class="form-group">
+      <label>Email :</label>
+      <input formControlName="email" type="email" placeholder="exemple@mail.com" />
+    </div>
+
+    <div class="form-group">
+      <label>Type de don :</label>
+      <select formControlName="typeDon">
+        <option value="financier">💶 Financier</option>
+        <option value="materiel">📦 Matériel</option>
+        <option value="parrainage">🤝 Parrainage</option>
+        <option value="evenementiel">🎉 Événementiel</option>
+      </select>
+    </div>
+
+    <!-- Champs dynamiques selon le type -->
+    <div *ngIf="donForm.get('typeDon')?.value === 'financier'" class="form-group">
+      <label>Montant (€) :</label>
+      <input formControlName="montant" type="number" placeholder="Montant libre" min="0" value="0" />
+    </div>
+
+    <div *ngIf="donForm.get('typeDon')?.value === 'materiel'" class="form-group">
+      <label>Matériel :</label>
+      <input formControlName="materiel" placeholder="Ex: Vêtements, Nourriture" />
+      <label>Quantité :</label>
+      <input formControlName="quantite" type="number" min="0" />
+    </div>
+
+    <div *ngIf="donForm.get('typeDon')?.value === 'parrainage'" class="form-group">
+      <label>Nombre de bénéficiaires :</label>
+      <input formControlName="beneficiaires" type="number" min="0" />
+    </div>
+
+    <div *ngIf="donForm.get('typeDon')?.value === 'evenementiel'" class="form-group">
+      <label>Nom de l'événement :</label>
+      <input formControlName="evenement" />
+      <label>Date :</label>
+      <input formControlName="dateEvenement" type="date" />
+    </div>
+
+    <div class="buttons-center">
+      <button type="submit" [disabled]="donForm.invalid" class="btn-don">
+        Faire un don
+      </button>
+    </div>
+  </form>
+</div>
+
+
+
+
+
+

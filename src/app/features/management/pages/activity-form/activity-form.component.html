@@ -1,0 +1,192 @@
+<div
+    class="min-h-screen bg-[conic-gradient(at_top_right,_var(--tw-gradient-stops))] from-indigo-200 via-slate-100 to-indigo-200 py-12 px-4 relative overflow-hidden">
+
+    <!-- Vivid Background Orbs -->
+    <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
+        <div
+            class="absolute top-[-10%] right-[-5%] w-[500px] h-[500px] rounded-full bg-orange-400/30 blur-[100px] mix-blend-multiply flex animate-blob">
+        </div>
+        <div
+            class="absolute top-[20%] left-[-10%] w-[400px] h-[400px] rounded-full bg-amber-400/30 blur-[100px] mix-blend-multiply flex animate-blob animation-delay-2000">
+        </div>
+        <div
+            class="absolute bottom-[-10%] right-[20%] w-[600px] h-[600px] rounded-full bg-yellow-400/30 blur-[100px] mix-blend-multiply flex animate-blob animation-delay-4000">
+        </div>
+    </div>
+
+    <div class="max-w-3xl mx-auto relative z-10">
+        <!-- Header Section -->
+        <div class="mb-8 flex items-center justify-between">
+            <div class="flex items-center gap-6">
+                <button mat-icon-button routerLink="/management/dashboard"
+                    class="bg-white/90 hover:bg-white shadow-sm hover:shadow-md transition-all text-orange-900">
+                    <mat-icon>arrow_back</mat-icon>
+                </button>
+                <div>
+                    <h1 class="text-4xl font-black text-orange-900 mb-1 tracking-tight">
+                        {{ isEditMode ? 'Modifier' : 'Nouvelle Activité' }}
+                    </h1>
+                    <p class="text-orange-600/80 font-medium text-lg">Créez des moments mémorables.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Glass Form Card -->
+        <div class="form-container-glass animate-entry relative">
+            <form [formGroup]="activityForm" (ngSubmit)="onSubmit()" class="p-8 relative z-10">
+
+                <!-- Section Header -->
+                <div
+                    class="bg-gradient-to-r from-orange-50 to-transparent p-6 -mx-8 -mt-8 mb-8 border-b border-orange-100">
+                    <h2 class="text-xl font-bold text-orange-900 flex items-center gap-2">
+                        <span
+                            class="flex items-center justify-center w-8 h-8 rounded-full bg-orange-100 text-orange-600">
+                            <mat-icon class="text-sm">event</mat-icon>
+                        </span>
+                        Détails de l'Activité
+                    </h2>
+                    <p class="mt-1 text-sm text-orange-500 ml-10">Partagez l'essentiel de votre action.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                    <!-- Titre -->
+                    <div class="col-span-full md:col-span-2">
+                        <div class="form-group static-label">
+                            <label for="titre" class="form-label-static">Titre de l'activité <span
+                                    class="text-pink-500">*</span></label>
+                            <input type="text" id="titre" formControlName="titre" class="form-input-static"
+                                placeholder="Qu'allez-vous accomplir ?">
+                            <p *ngIf="activityForm.get('titre')?.touched && activityForm.get('titre')?.hasError('required')"
+                                class="mt-2 text-xs text-pink-500 font-bold flex items-center gap-1">
+                                <mat-icon class="text-xs h-3 w-3">error</mat-icon> Requis
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="col-span-full md:col-span-2">
+                        <div class="form-group static-label">
+                            <label for="description" class="form-label-static">Description</label>
+                            <textarea id="description" formControlName="description" rows="4"
+                                class="form-input-static resize-none"
+                                placeholder="Décrivez l'activité en détail..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Dates -->
+                    <div class="col-span-1">
+                        <div class="form-group static-label">
+                            <label for="dateDebut" class="form-label-static">Date de début <span
+                                    class="text-pink-500">*</span></label>
+                            <input type="date" id="dateDebut" formControlName="dateDebut" class="form-input-static">
+                            <p *ngIf="activityForm.get('dateDebut')?.touched && activityForm.get('dateDebut')?.hasError('required')"
+                                class="mt-2 text-xs text-pink-500 font-bold flex items-center gap-1">
+                                <mat-icon class="text-xs h-3 w-3">error</mat-icon> Requis
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-span-1">
+                        <div class="form-group static-label">
+                            <label for="dateFin" class="form-label-static">Date de fin</label>
+                            <input type="date" id="dateFin" formControlName="dateFin" class="form-input-static">
+                        </div>
+                    </div>
+
+                    <!-- Location: Latitude -->
+                    <div class="col-span-1">
+                        <div class="form-group static-label">
+                            <label for="latitude" class="form-label-static">Latitude <span
+                                    class="text-pink-500">*</span></label>
+                            <input type="number" step="any" id="latitude" formControlName="latitude"
+                                class="form-input-static" placeholder="Ex: 18.0735">
+                            <p *ngIf="activityForm.get('latitude')?.touched && activityForm.get('latitude')?.hasError('required')"
+                                class="mt-2 text-xs text-pink-500 font-bold flex items-center gap-1">
+                                <mat-icon class="text-xs h-3 w-3">error</mat-icon> Requis
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Location: Longitude -->
+                    <div class="col-span-1">
+                        <div class="form-group static-label">
+                            <label for="longitude" class="form-label-static">Longitude <span
+                                    class="text-pink-500">*</span></label>
+                            <input type="number" step="any" id="longitude" formControlName="longitude"
+                                class="form-input-static" placeholder="Ex: -15.9582">
+                            <p *ngIf="activityForm.get('longitude')?.touched && activityForm.get('longitude')?.hasError('required')"
+                                class="mt-2 text-xs text-pink-500 font-bold flex items-center gap-1">
+                                <mat-icon class="text-xs h-3 w-3">error</mat-icon> Requis
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Location Helper -->
+                    <div class="col-span-full">
+                        <div class="bg-amber-50 border border-amber-100 rounded-2xl p-4 flex items-start gap-3">
+                            <mat-icon class="text-amber-500">location_on</mat-icon>
+                            <div class="text-sm">
+                                <p class="font-bold text-amber-900 mb-1">Astuce pour les coordonnées</p>
+                                <p class="text-amber-700">Vous pouvez trouver ces données sur <a
+                                        href="https://www.google.com/maps" target="_blank"
+                                        class="underline font-bold decoration-amber-400">Google Maps</a>.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Image Upload -->
+                    <div class="col-span-full mt-2">
+                        <label class="form-label-static mb-2 block">Photo de l'activité</label>
+
+                        <div class="file-upload-area relative flex items-center gap-4 p-4 cursor-pointer group bg-orange-50/50 hover:bg-white transition-colors border-2 border-dashed border-orange-200 hover:border-orange-400 rounded-2xl"
+                            (click)="fileInput.click()" *ngIf="!imagePreview">
+                            <div
+                                class="w-12 h-12 rounded-full bg-white shadow-sm flex items-center justify-center group-hover:scale-110 transition-transform text-orange-500">
+                                <mat-icon>add_photo_alternate</mat-icon>
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold text-orange-900">Cliquez pour ajouter</p>
+                                <p class="text-xs text-orange-400">JPG, PNG, WEBP (Max 10MB)</p>
+                            </div>
+                        </div>
+
+                        <!-- Preview -->
+                        <div *ngIf="imagePreview"
+                            class="relative group rounded-xl overflow-hidden shadow-md border-2 border-white h-48 w-full">
+                            <img [src]="imagePreview" class="w-full h-full object-cover">
+                            <div
+                                class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-sm">
+                                <button type="button"
+                                    (click)="selectedFile = null; imagePreview = null; $event.stopPropagation()"
+                                    class="bg-white/90 text-red-500 rounded-full p-2 hover:bg-white transition-colors">
+                                    <mat-icon>delete</mat-icon>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Hidden Input -->
+                        <input #fileInput type="file" id="file-upload" class="hidden" (change)="onFileSelected($event)"
+                            accept="image/*">
+                    </div>
+
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="mt-10 flex items-center justify-end gap-3 pt-6 border-t border-orange-50">
+                    <button type="button" routerLink="/management/dashboard"
+                        class="px-6 py-2.5 rounded-full text-orange-400 font-bold hover:bg-orange-50 transition-colors text-sm">
+                        Annuler
+                    </button>
+                    <button type="submit" [disabled]="activityForm.invalid || loading"
+                        class="btn-submit flex items-center gap-2 px-8 py-2.5 text-sm">
+                        <mat-spinner *ngIf="loading" diameter="18" class="text-white"></mat-spinner>
+                        <span *ngIf="!loading">{{ isEditMode ? 'Enregistrer' : 'Créer' }}</span>
+                        <mat-icon *ngIf="!loading" class="text-lg">send</mat-icon>
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>

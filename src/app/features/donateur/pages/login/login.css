@@ -1,0 +1,117 @@
+/* Modern Login Design */
+
+.login-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--app-ice-white) 0%, #e0f2f1 100%);
+  padding: 20px;
+}
+
+.login-card {
+  background: white;
+  width: 100%;
+  max-width: 450px;
+  padding: 3rem;
+  border-radius: 32px;
+  box-shadow: 0 20px 60px rgba(0, 96, 100, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  /* Glassmorphism hint */
+  position: relative;
+  overflow: hidden;
+}
+
+/* Header styling */
+h2 {
+  text-align: center;
+  margin-bottom: 2rem;
+  color: var(--app-deep-turquoise);
+  font-size: 2rem;
+  font-weight: 850;
+  letter-spacing: -0.03em;
+}
+
+/* Form Groups */
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: var(--app-navy);
+  font-size: 0.95rem;
+  margin-left: 0.5rem;
+}
+
+input {
+  width: 100%;
+  padding: 1rem 1.25rem;
+  border: 2px solid #eef2f5;
+  border-radius: 16px;
+  font-size: 1rem;
+  color: var(--app-navy);
+  background: #fcfcfc;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--app-turquoise);
+  background: white;
+  box-shadow: 0 0 0 4px rgba(38, 198, 218, 0.15);
+}
+
+input::placeholder {
+  color: #94a3b8;
+}
+
+/* DISTINCT "Se Connecter" Button */
+button[type="submit"] {
+  width: 100%;
+  padding: 1rem 2rem;
+  margin-top: 1.5rem;
+  background: linear-gradient(135deg, var(--app-deep-turquoise) 0%, var(--app-turquoise) 100%);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  /* Pill shape */
+  font-size: 1.1rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(0, 151, 167, 0.3);
+  /* Colored shadow matches button */
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+button[type="submit"]:hover:not(:disabled) {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 15px 35px rgba(0, 151, 167, 0.4);
+}
+
+button:disabled {
+  background: #cbd5e1;
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+  .login-card {
+    padding: 2rem;
+  }
+
+  h2 {
+    font-size: 1.75rem;
+  }
+}

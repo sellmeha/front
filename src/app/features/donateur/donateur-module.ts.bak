@@ -1,0 +1,28 @@
+// import { NgModule } from '@angular/core';
+// import { CommonModule } from '@angular/common';
+
+// import { DonateurRoutingModule } from './donateur-routing.module';
+// import { Donateur } from './donateur';
+// import { HomeComponent } from './pages/home/home.component';
+// import { FaireDonComponent } from './pages/faire-don/faire-don.component'; // <-- corrige la casse et espace
+// import { InscriptionComponent } from './pages/inscription/inscription.component';
+// import { ImpactComponent } from './pages/impact/impact.component';
+// import { HeaderComponent } from './components/header/header.component';
+// import { FooterComponent } from './components/footer/footer.component';
+
+// @NgModule({
+//   declarations: [
+//     Donateur,
+//     HomeComponent,
+//     InscriptionComponent,
+//     ImpactComponent,
+//     HeaderComponent,
+//     FooterComponent
+//   ],
+//   imports: [
+//     CommonModule,
+//     DonateurRoutingModule,
+     
+//   ]
+// })
+// export class DonateurModule { }

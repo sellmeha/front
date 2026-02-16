@@ -1,0 +1,130 @@
+/* Modern Form Styles */
+.form-container-glass {
+    /* Subtle Gradient Background */
+    background: linear-gradient(145deg, #ffffff 0%, #fff9f6 100%);
+    /* Texture Overlay (Dot Pattern) */
+    background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+    background-size: 24px 24px;
+    border-radius: 24px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    z-index: 1;
+}
+
+/* Colorful Top Border Accent */
+.form-container-glass::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 8px;
+    /* Thicker accent */
+    background: linear-gradient(90deg, var(--app-deep-turquoise, #006064), var(--app-peach, #ff8a65), #ff7043);
+    z-index: 10;
+}
+
+.form-container-glass:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 35px 60px -15px rgba(0, 0, 0, 0.3);
+}
+
+/* STATIC LABELS (Fixed Layout) */
+.form-group.static-label {
+    margin-bottom: 1.5rem;
+}
+
+.form-label-static {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: #1e293b;
+    /* Darker, bolder */
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.01em;
+}
+
+.form-input-static {
+    width: 100%;
+    padding: 0.875rem 1rem;
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    font-size: 1rem;
+    color: #0f172a;
+    transition: all 0.2s ease-in-out;
+    /* Default subtle border color */
+    border-bottom-color: #cbd5e1;
+}
+
+.form-input-static:focus {
+    background: white;
+    border-color: var(--app-peach, #ff8a65);
+    /* Colorful border */
+    box-shadow: 0 0 0 4px rgba(255, 138, 101, 0.2);
+    /* Stronger colorful glow */
+    outline: none;
+    transform: translateY(-1px);
+}
+
+.form-input-static::placeholder {
+    color: #94a3b8;
+}
+
+/* Select Styling */
+.form-select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23006064' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+    background-position: right 1rem center;
+    background-repeat: no-repeat;
+    background-size: 1.5em 1.5em;
+}
+
+/* File Upload */
+.file-upload-area {
+    border: 2px dashed #cbd5e1;
+    border-radius: 16px;
+    transition: all 0.3s ease;
+    background: linear-gradient(to bottom, #f8fafc, #fff);
+    position: relative;
+    overflow: hidden;
+}
+
+.file-upload-area:hover {
+    border-color: var(--app-peach, #ff8a65);
+    background: #fff5f2;
+    transform: scale(1.01);
+}
+
+/* Buttons */
+.btn-submit {
+    background: linear-gradient(135deg, var(--app-deep-turquoise, #006064) 0%, #00acc1 100%);
+    /* Vibrant Gradient */
+    color: white;
+    padding: 0.75rem 2.5rem;
+    border-radius: 50px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 10px 25px rgba(0, 96, 100, 0.3);
+    /* Color Shadow */
+}
+
+.btn-submit:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 35px rgba(0, 96, 100, 0.4);
+    filter: brightness(1.1);
+}
+
+.btn-submit:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* Icons */
+.mat-icon {
+    font-variation-settings: 'FILL' 1;
+}

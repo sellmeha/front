@@ -1,0 +1,103 @@
+<footer class="bg-slate-900 pt-24 pb-12 px-6 relative overflow-hidden">
+  <!-- Atmosphere -->
+  <div class="absolute top-0 right-0 w-80 h-80 bg-teal-600/10 blur-[120px] rounded-full"></div>
+
+  <div class="max-w-7xl mx-auto relative z-10">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 mb-20">
+
+      <!-- Brand Story -->
+      <div class="space-y-8">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-teal-600 flex items-center justify-center text-white shadow-lg">
+            <mat-icon>volunteer_activism</mat-icon>
+          </div>
+          <span class="text-xl font-black text-white tracking-tighter">Awon<span class="text-teal-600">.</span></span>
+        </div>
+        <p class="text-slate-400 font-bold text-sm leading-relaxed">
+          Ensemble, nous bâtissons des ponts de solidarité. Chaque contribution est une étape vers un monde plus juste
+          et digne pour tous.
+        </p>
+        <div class="flex items-center gap-4">
+          <a href="#"
+            class="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center text-slate-400 hover:bg-teal-600 hover:text-white transition-all shadow-sm">
+            <mat-icon class="!text-lg">facebook</mat-icon>
+          </a>
+          <a href="#"
+            class="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center text-slate-400 hover:bg-pink-600 hover:text-white transition-all shadow-sm">
+            <mat-icon class="!text-lg">alternate_email</mat-icon>
+          </a>
+          <a href="#"
+            class="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center text-slate-400 hover:bg-blue-600 hover:text-white transition-all shadow-sm">
+            <mat-icon class="!text-lg">public</mat-icon>
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Nav -->
+      <div>
+        <h4 class="text-xs font-black text-white uppercase tracking-[0.2em] mb-8">Navigation</h4>
+        <ul class="space-y-4">
+          <li><a routerLink="/" class="text-slate-400 font-bold text-sm hover:text-teal-400 transition-colors">Accueil
+              Concept</a></li>
+          <li><a routerLink="/impact"
+              class="text-slate-400 font-bold text-sm hover:text-teal-400 transition-colors">Bilan d'Impact</a></li>
+          <li><a routerLink="/faire-don"
+              class="text-slate-400 font-bold text-sm hover:text-teal-400 transition-colors">Contribuer Maintenant</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Legal / Discovery -->
+      <div>
+        <h4 class="text-xs font-black text-white uppercase tracking-[0.2em] mb-8">Découverte</h4>
+        <ul class="space-y-4">
+          <li><a routerLink="/organisations"
+              class="text-slate-400 font-bold text-sm hover:text-teal-400 transition-colors">Nos Partenaires</a></li>
+          <li><a routerLink="/inscription"
+              class="text-slate-400 font-bold text-sm hover:text-teal-400 transition-colors">Devenir Membre</a></li>
+          <li><a href="#" class="text-slate-400 font-bold text-sm hover:text-teal-400 transition-colors">Rapports
+              Annuels</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact Pulse -->
+      <div>
+        <h4 class="text-xs font-black text-white uppercase tracking-[0.2em] mb-8">Contact Direct</h4>
+        <ul class="space-y-6">
+          <li class="flex items-start gap-4">
+            <div class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-teal-600">
+              <mat-icon class="!text-sm">mail</mat-icon>
+            </div>
+            <div>
+              <p class="text-[10px] font-black text-slate-500 uppercase tracking-widest">Email Support</p>
+              <p class="text-sm font-bold text-white">hello@awon.org</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-4">
+            <div class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-pink-600">
+              <mat-icon class="!text-sm">place</mat-icon>
+            </div>
+            <div>
+              <p class="text-[10px] font-black text-slate-500 uppercase tracking-widest">Siège Social</p>
+              <p class="text-sm font-bold text-white">Nouakchott, Mauritanie</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Final Branding -->
+    <div class="pt-8 border-t border-slate-800 flex flex-col md:flex-row items-center justify-between gap-6">
+      <p class="text-[10px] font-black text-slate-600 uppercase tracking-[0.2em]">
+        © {{ currentYear }} Awon Infrastructure · Impact & Solidarité
+      </p>
+      <div class="flex items-center gap-8">
+        <span
+          class="text-[10px] font-black text-slate-700 uppercase tracking-widest cursor-pointer hover:text-teal-600 transition-colors">Privacy</span>
+        <span
+          class="text-[10px] font-black text-slate-700 uppercase tracking-widest cursor-pointer hover:text-teal-600 transition-colors">Terms</span>
+      </div>
+    </div>
+  </div>
+</footer>

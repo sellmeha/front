@@ -1,0 +1,226 @@
+/* Modern Login Design (Connexion Component) */
+
+.login-container {
+  min-height: calc(100vh - 80px);
+  /* Adjust for navbar */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at top right, #f8fafc, #e0f7fa 100%);
+  padding: 20px;
+}
+
+.login-card {
+  background: rgba(255, 255, 255, 0.95);
+  width: 100%;
+  max-width: 380px;
+  /* Reduced from 420px */
+  padding: 2.5rem 2rem;
+  /* Reduced padding */
+  border-radius: 28px;
+  /* Slightly smaller radius */
+  box-shadow: 0 25px 50px -12px rgba(0, 96, 100, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+/* Header styling */
+h2 {
+  text-align: center;
+  margin-bottom: 2rem;
+  /* Reduced margin */
+  color: var(--app-deep-turquoise);
+  font-size: 1.8rem;
+  /* Reduced font size */
+  font-weight: 850;
+  letter-spacing: -0.03em;
+  position: relative;
+}
+
+/* Form Groups */
+.form-group {
+  margin-bottom: 1.5rem;
+  /* Reduced margin */
+  position: relative;
+}
+
+label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: var(--app-navy);
+  font-size: 0.85rem;
+  /* Smaller font */
+  margin-left: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0.8;
+}
+
+/* Input Wrapper for Icons */
+.input-wrapper {
+  position: relative;
+}
+
+.input-wrapper mat-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94a3b8;
+  transition: all 0.3s ease;
+  font-size: 18px;
+  /* Smaller icon */
+  width: 18px;
+  height: 18px;
+}
+
+.input-wrapper input:focus+mat-icon,
+.input-wrapper input:not(:placeholder-shown)+mat-icon {
+  color: var(--app-turquoise);
+}
+
+input {
+  width: 100%;
+  padding: 0.9rem 1rem 0.9rem 2.8rem;
+  /* Reduced padding */
+  /* Left padding for icon */
+  border: 2px solid #f1f5f9;
+  border-radius: 16px;
+  font-size: 0.95rem;
+  /* Smaller font */
+  color: var(--app-navy);
+  background: #f8fafc;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+  font-weight: 500;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--app-turquoise);
+  background: white;
+  box-shadow: 0 0 0 4px rgba(38, 198, 218, 0.1);
+  transform: translateY(-1px);
+}
+
+input::placeholder {
+  color: #cbd5e1;
+}
+
+/* DISTINCT "Se Connecter" Button */
+.login-button {
+  width: 100%;
+  padding: 0.9rem 1.5rem;
+  /* Reduced padding */
+  margin-top: 1rem;
+  background: linear-gradient(135deg, var(--app-deep-turquoise) 0%, var(--app-turquoise) 100%);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  font-size: 0.95rem;
+  /* Smaller font */
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 10px 25px -5px rgba(0, 151, 167, 0.4);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.login-button:hover:not(:disabled) {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 20px 35px -10px rgba(0, 151, 167, 0.5);
+}
+
+.login-button:disabled {
+  background: #cbd5e1;
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.error {
+  color: #ef4444;
+  background: #fef2f2;
+  padding: 0.8rem;
+  border-radius: 12px;
+  border: 1px solid #fecaca;
+  margin-top: 1.5rem;
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.85rem;
+  animation: shake 0.5s ease-in-out;
+}
+
+/* Create Account Link */
+.create-account {
+  text-align: center;
+  margin-top: 2rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid #f1f5f9;
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.create-account a {
+  color: var(--app-deep-turquoise);
+  text-decoration: none;
+  font-weight: 800;
+  transition: all 0.2s;
+  margin-left: 5px;
+}
+
+.create-account a:hover {
+  color: var(--app-turquoise);
+  text-decoration: underline;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shake {
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(-5px);
+  }
+
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .login-card {
+    padding: 1.5rem;
+    box-shadow: none;
+    background: transparent;
+    border: none;
+  }
+
+  .login-container {
+    background: white;
+    align-items: flex-start;
+    padding-top: 60px;
+  }
+}

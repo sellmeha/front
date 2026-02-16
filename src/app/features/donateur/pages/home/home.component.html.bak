@@ -1,0 +1,315 @@
+<div
+  class="min-h-screen bg-[conic-gradient(at_top_right,_var(--tw-gradient-stops))] from-slate-100 via-teal-50/20 to-slate-100 relative overflow-hidden">
+
+  <!-- Atmosphere Elements -->
+  <div class="absolute top-0 right-0 w-[800px] h-[800px] bg-teal-400/5 blur-[150px] rounded-full pointer-events-none">
+  </div>
+  <div class="absolute bottom-0 left-0 w-[600px] h-[600px] bg-pink-400/5 blur-[150px] rounded-full pointer-events-none">
+  </div>
+
+  <!-- Contenu pour les visiteurs non connectés -->
+  <ng-container *ngIf="!isLoggedIn">
+    <!-- HERO SECTION -->
+    <div class="max-w-7xl mx-auto px-6 pt-32 pb-20 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center relative z-10">
+      <div class="animate-fadeInLeft">
+        <div
+          class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-teal-100 text-teal-700 text-[10px] font-black uppercase tracking-[0.2em] mb-8">
+          <span class="w-2 h-2 rounded-full bg-teal-600 animate-pulse"></span>
+          Plateforme de Solidarité Active
+        </div>
+        <h1 class="text-5xl md:text-7xl font-black text-slate-900 leading-[1.05] tracking-tighter mb-8">
+          Changez des Vies, <br />
+          <span class="text-teal-600">Ici & Maintenant.</span>
+        </h1>
+        <p class="text-slate-500 font-bold text-lg leading-relaxed max-w-lg mb-12">
+          Votre soutien n'est pas qu'un don, c'est une graine d'espoir pour des milliers de familles. Bâtissons ensemble
+          un avenir digne et solidaire.
+        </p>
+
+        <!-- Dynamic Metrics -->
+        <div class="grid grid-cols-3 gap-8 mb-12">
+          <div>
+            <span class="text-3xl font-black text-slate-900 tracking-tighter block">+12k</span>
+            <span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Repas Fournis</span>
+          </div>
+          <div class="border-l border-slate-200 pl-8">
+            <span class="text-3xl font-black text-teal-600 tracking-tighter block">+350</span>
+            <span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Projets Actifs</span>
+          </div>
+          <div class="border-l border-slate-200 pl-8">
+            <span class="text-3xl font-black text-pink-600 tracking-tighter block">+4k</span>
+            <span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Vies Impactées</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-4">
+          <button
+            class="px-8 py-5 rounded-2xl bg-teal-600 text-white font-black text-sm shadow-2xl shadow-teal-200 hover:scale-105 transition-all flex items-center gap-3"
+            (click)="ouvrirModalDon()">
+            Faire un don <mat-icon>volunteer_activism</mat-icon>
+          </button>
+          <button
+            class="px-8 py-5 rounded-2xl bg-white text-slate-900 font-black text-sm shadow-xl border border-slate-100 hover:bg-slate-50 transition-all"
+            (click)="decouvrirProjets()">
+            Découvrir l'impact
+          </button>
+        </div>
+      </div>
+
+      <!-- Modern Slider -->
+      <div class="relative group animate-fadeInRight">
+        <div class="aspect-[3/4] rounded-[4rem] overflow-hidden shadow-2xl border-4 border-white relative bg-slate-100">
+          <div class="absolute inset-0 transition-transform duration-700 ease-in-out flex"
+            [style.transform]="'translateX(-' + (currentSlide * 100) + '%)'">
+            <div class="min-w-full h-full relative" *ngFor="let img of sliderImages">
+              <img [src]="img" class="w-full h-full object-cover">
+              <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-slate-900/40 to-transparent"></div>
+            </div>
+          </div>
+
+          <!-- Slider Brackets -->
+          <div class="absolute bottom-10 left-10 flex gap-2">
+            <button (click)="prevSlide()"
+              class="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-md text-white flex items-center justify-center hover:bg-white hover:text-teal-600 transition-all">
+              <mat-icon>chevron_left</mat-icon>
+            </button>
+            <button (click)="nextSlide()"
+              class="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-md text-white flex items-center justify-center hover:bg-white hover:text-teal-600 transition-all">
+              <mat-icon>chevron_right</mat-icon>
+            </button>
+          </div>
+        </div>
+
+        <!-- Float Badge -->
+        <div
+          class="absolute -top-6 -right-6 bg-white p-6 rounded-[2.5rem] shadow-2xl border border-slate-50 animate-bounce-slow">
+          <mat-icon class="text-teal-600 !text-3xl">verified</mat-icon>
+          <p class="text-[10px] font-black text-slate-400 mt-2 uppercase tracking-widest">100% Vérifié</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECTS GRID -->
+    <div class="max-w-7xl mx-auto px-6 py-32 relative z-10">
+      <div class="flex items-end justify-between mb-16 px-4">
+        <div>
+          <p class="text-[10px] font-black text-teal-600 uppercase tracking-[0.2em] mb-3">Mobilisation</p>
+          <h2 class="text-4xl font-black text-slate-900 tracking-tighter leading-none">Projets à Soutenir</h2>
+        </div>
+        <button
+          class="text-xs font-black text-slate-400 uppercase tracking-widest hover:text-teal-600 transition-colors">Tout
+          voir →</button>
+      </div>
+
+      <div *ngIf="loading" class="flex flex-col items-center py-20">
+        <mat-spinner diameter="50" color="accent"></mat-spinner>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10" *ngIf="!loading && projects.length > 0">
+        <div
+          class="group relative bg-white rounded-[3rem] shadow-xl shadow-slate-200/50 border border-slate-100 overflow-hidden transform hover:-translate-y-2 transition-all duration-300"
+          *ngFor="let project of projects">
+          <div class="h-48 relative overflow-hidden bg-slate-50">
+            <img [src]="getProjectImage(project.image)"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+            <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-white to-transparent"></div>
+          </div>
+          <div class="p-10 -mt-12 relative z-10">
+            <div class="bg-white rounded-[2rem] p-8 shadow-2xl shadow-slate-200/50">
+              <h3
+                class="text-xl font-black text-slate-900 mb-4 tracking-tight group-hover:text-teal-600 transition-colors">
+                {{ project.titre }}</h3>
+              <p class="text-slate-400 font-bold text-xs line-clamp-3 leading-relaxed mb-8">{{ project.description }}
+              </p>
+              <button
+                class="w-full py-4 rounded-2xl bg-teal-50 text-teal-600 font-black text-xs uppercase tracking-widest group-hover:bg-teal-600 group-hover:text-white transition-all shadow-sm"
+                (click)="faireDon(project.id)">Soutenir</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACTIVITIES GRID -->
+    <div class="max-w-7xl mx-auto px-6 py-32 relative z-10">
+      <div class="flex items-end justify-between mb-16 px-4">
+        <div>
+          <p class="text-[10px] font-black text-pink-600 uppercase tracking-[0.2em] mb-3">Engagement</p>
+          <h2 class="text-4xl font-black text-slate-900 tracking-tighter leading-none">Activités à Découvrir</h2>
+        </div>
+        <button
+          class="text-xs font-black text-slate-400 uppercase tracking-widest hover:text-pink-600 transition-colors">Tout
+          voir →</button>
+      </div>
+
+      <div *ngIf="loading" class="flex flex-col items-center py-20">
+        <mat-spinner diameter="50" color="accent"></mat-spinner>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10" *ngIf="!loading && activities.length > 0">
+        <div
+          class="group relative bg-white rounded-[3rem] shadow-xl shadow-slate-200/50 border border-slate-100 overflow-hidden transform hover:-translate-y-2 transition-all duration-300"
+          *ngFor="let activity of activities">
+          <div class="h-48 relative overflow-hidden bg-slate-50">
+            <img [src]="getActivityImage(activity.image)"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+            <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-white to-transparent"></div>
+          </div>
+          <div class="p-10 -mt-12 relative z-10">
+            <div class="bg-white rounded-[2rem] p-8 shadow-2xl shadow-slate-200/50">
+              <h3
+                class="text-xl font-black text-slate-900 mb-4 tracking-tight group-hover:text-pink-600 transition-colors">
+                {{ activity.titre }}</h3>
+              <p class="text-slate-400 font-bold text-xs line-clamp-3 leading-relaxed mb-8">{{ activity.description }}
+              </p>
+              <button
+                class="w-full py-4 rounded-2xl bg-pink-50 text-pink-600 font-black text-xs uppercase tracking-widest group-hover:bg-pink-600 group-hover:text-white transition-all shadow-sm"
+                (click)="faireDon(activity.id)">Participer</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+
+  <!-- Contenu pour les utilisateurs connectés -->
+  <ng-container *ngIf="isLoggedIn">
+    <div class="max-w-7xl mx-auto px-6 pt-32 pb-20 relative z-10">
+
+      <!-- Welcome Dashboard -->
+      <div
+        class="bg-white rounded-[3.5rem] shadow-2xl shadow-teal-900/5 border border-slate-100 p-10 md:p-16 mb-20 relative overflow-hidden">
+        <div class="absolute -top-24 -right-24 w-80 h-80 bg-teal-50 rounded-full blur-3xl opacity-50"></div>
+
+        <div class="flex flex-col md:flex-row items-center gap-12 relative z-10">
+          <div
+            class="w-24 h-24 rounded-[2rem] bg-gradient-to-br from-teal-600 to-emerald-500 flex items-center justify-center text-white shadow-2xl shadow-teal-200">
+            <mat-icon class="!text-4xl text-white">person</mat-icon>
+          </div>
+          <div class="flex-1 text-center md:text-left">
+            <h1 class="text-4xl font-black text-slate-900 tracking-tighter mb-4">Bon retour parmi nous, <span
+                class="text-teal-600">{{ userName }}</span> !</h1>
+            <p class="text-slate-400 font-bold text-lg max-w-xl italic">" Votre générosité façonne un monde meilleur, un
+              don à la fois. "</p>
+          </div>
+          <div class="flex gap-4">
+            <button
+              class="px-8 py-4 rounded-[1.5rem] bg-teal-600 text-white font-black text-xs uppercase tracking-widest shadow-xl shadow-teal-200 hover:scale-105 transition-all"
+              routerLink="/faire-don">Nouveau Don</button>
+            <button
+              class="px-8 py-4 rounded-[1.5rem] bg-slate-50 text-slate-600 font-black text-xs uppercase tracking-widest hover:bg-white hover:shadow-lg transition-all"
+              routerLink="/mes-dons">Mes Dons</button>
+          </div>
+        </div>
+
+        <!-- Inline Stats -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-16 pt-16 border-t border-slate-50">
+          <div
+            class="p-8 rounded-[2rem] bg-slate-50/50 border border-slate-100 text-center hover:bg-white hover:shadow-xl transition-all group">
+            <p class="text-[9px] font-black text-slate-400 uppercase tracking-widest mb-2">Impacts</p>
+            <h3 class="text-3xl font-black text-slate-900 group-hover:text-teal-600 transition-colors">{{
+              contributedProjects }}</h3>
+          </div>
+          <div
+            class="p-8 rounded-[2rem] bg-slate-50/50 border border-slate-100 text-center hover:bg-white hover:shadow-xl transition-all group">
+            <p class="text-[9px] font-black text-slate-400 uppercase tracking-widest mb-2">Total Donné</p>
+            <h3 class="text-3xl font-black text-slate-900 group-hover:text-pink-600 transition-colors">{{
+              totalDonatedAmount }}</h3>
+          </div>
+          <div
+            class="p-8 rounded-[2rem] bg-slate-50/50 border border-slate-100 text-center hover:bg-white hover:shadow-xl transition-all group">
+            <p class="text-[9px] font-black text-slate-400 uppercase tracking-widest mb-2">Vies Aidées</p>
+            <h3 class="text-3xl font-black text-slate-900 group-hover:text-teal-600 transition-colors">+{{ impactedLives
+              }}</h3>
+          </div>
+          <div
+            class="p-8 rounded-[2rem] bg-slate-50/50 border border-slate-100 text-center hover:bg-white hover:shadow-xl transition-all group">
+            <p class="text-[9px] font-black text-slate-400 uppercase tracking-widest mb-2">Dernier Don</p>
+            <h3 class="text-3xl font-black text-slate-900 group-hover:text-slate-400 transition-colors">{{
+              lastDonationAmount }}</h3>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROJECTS GRID -->
+      <div class="max-w-7xl mx-auto px-6 py-32 relative z-10">
+        <div class="flex items-end justify-between mb-16 px-4">
+          <div>
+            <p class="text-[10px] font-black text-teal-600 uppercase tracking-[0.2em] mb-3">Mobilisation</p>
+            <h2 class="text-4xl font-black text-slate-900 tracking-tighter leading-none">Projets à Soutenir</h2>
+          </div>
+          <button
+            class="text-xs font-black text-slate-400 uppercase tracking-widest hover:text-teal-600 transition-colors">Tout
+            voir →</button>
+        </div>
+
+        <div *ngIf="loading" class="flex flex-col items-center py-20">
+          <mat-spinner diameter="50" color="accent"></mat-spinner>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10" *ngIf="!loading && projects.length > 0">
+          <div
+            class="group relative bg-white rounded-[3rem] shadow-xl shadow-slate-200/50 border border-slate-100 overflow-hidden transform hover:-translate-y-2 transition-all duration-300"
+            *ngFor="let project of projects">
+            <div class="h-64 relative overflow-hidden bg-slate-50">
+              <img [src]="getProjectImage(project.image)"
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+              <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-white to-transparent"></div>
+            </div>
+            <div class="p-10 -mt-12 relative z-10">
+              <div class="bg-white rounded-[2rem] p-8 shadow-2xl shadow-slate-200/50">
+                <h3
+                  class="text-xl font-black text-slate-900 mb-4 tracking-tight group-hover:text-teal-600 transition-colors">
+                  {{ project.titre }}</h3>
+                <p class="text-slate-400 font-bold text-xs line-clamp-3 leading-relaxed mb-8">{{ project.description }}
+                </p>
+                <button
+                  class="w-full py-4 rounded-2xl bg-teal-50 text-teal-600 font-black text-xs uppercase tracking-widest group-hover:bg-teal-600 group-hover:text-white transition-all shadow-sm"
+                  (click)="faireDon(project.id)">Soutenir</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACTIVITIES GRID -->
+      <div class="max-w-7xl mx-auto px-6 py-32 relative z-10">
+        <div class="flex items-end justify-between mb-16 px-4">
+          <div>
+            <p class="text-[10px] font-black text-pink-600 uppercase tracking-[0.2em] mb-3">Engagement</p>
+            <h2 class="text-4xl font-black text-slate-900 tracking-tighter leading-none">Activités à Découvrir</h2>
+          </div>
+          <button
+            class="text-xs font-black text-slate-400 uppercase tracking-widest hover:text-pink-600 transition-colors">Tout
+            voir →</button>
+        </div>
+
+        <div *ngIf="loading" class="flex flex-col items-center py-20">
+          <mat-spinner diameter="50" color="accent"></mat-spinner>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10" *ngIf="!loading && activities.length > 0">
+          <div
+            class="group relative bg-white rounded-[3rem] shadow-xl shadow-slate-200/50 border border-slate-100 overflow-hidden transform hover:-translate-y-2 transition-all duration-300"
+            *ngFor="let activity of activities">
+            <div class="h-64 relative overflow-hidden bg-slate-50">
+              <img [src]="getActivityImage(activity.image)"
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+              <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-white to-transparent"></div>
+            </div>
+            <div class="p-10 -mt-12 relative z-10">
+              <div class="bg-white rounded-[2rem] p-8 shadow-2xl shadow-slate-200/50">
+                <h3
+                  class="text-xl font-black text-slate-900 mb-4 tracking-tight group-hover:text-pink-600 transition-colors">
+                  {{ activity.titre }}</h3>
+                <p class="text-slate-400 font-bold text-xs line-clamp-3 leading-relaxed mb-8">{{ activity.description }}
+                </p>
+                <button
+                  class="w-full py-4 rounded-2xl bg-pink-50 text-pink-600 font-black text-xs uppercase tracking-widest group-hover:bg-pink-600 group-hover:text-white transition-all shadow-sm"
+                  (click)="faireDon(activity.id)">Participer</button>
+              </div>
+            </div>
+          </div>
+        </div>  </ng-container>
+
+</div>

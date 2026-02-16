@@ -1,0 +1,102 @@
+<!-- src/app/features/donateur/components/header/header.component.html -->
+<header class="topbar">
+  <div class="container">
+    <!-- Logo et titre -->
+    <div class="brand">
+      <a [routerLink]="isAdmin(currentUser$ | async) ? '/admin/dashboard' : (isOrg(currentUser$ | async) ? '/management' : '/')"
+        class="logo">
+        <img src="/assets/images/Logo.png" alt="Logo" />
+      </a>
+      <span class="brand-title"></span>
+    </div>
+
+    <!-- Navigation centrale (Hidden for ORG and ADMIN) -->
+    <nav class="nav" *ngIf="!isOrg(currentUser$ | async) && !isAdmin(currentUser$ | async)">
+      <a routerLink="/" routerLinkActive="active" class="nav-white">Accueil</a>
+      <a routerLink="/impact" routerLinkActive="active" class="nav-white">Impact</a>
+      <a routerLink="/organisations" routerLinkActive="active" class="nav-white">Organisations</a>
+      <a routerLink="/organisations" routerLinkActive="active" fragment="projets" class="nav-white">Projets</a>
+      <a routerLink="/organisations" routerLinkActive="active" fragment="activites" class="nav-white">Activités</a>
+
+      <!-- Lien Admin direct pour ADMIN -->
+      <a *ngIf="isAdmin(currentUser$ | async)" routerLink="/admin/dashboard" routerLinkActive="active"
+        class="admin-nav-link">
+        <mat-icon>admin_panel_settings</mat-icon> Admin
+      </a>
+    </nav>
+
+    <!-- Separate container for Auth/Account to keep them visible for ORG -->
+    <div class="nav-auth">
+
+      <!-- Visiteurs NON connectés -->
+      <ng-container *ngIf="!(loggedIn$ | async)">
+        <button (click)="goToInscription($event)" class="link-inscription nav-item">
+          Inscription
+        </button>
+        <button (click)="goToConnexion($event)" class="btn-connexion">
+          <mat-icon>login</mat-icon> Se Connecter
+        </button>
+      </ng-container>
+
+      <!-- Utilisateurs CONNECTÉS -->
+      <ng-container *ngIf="loggedIn$ | async">
+        <!-- Notification Bell -->
+        <app-notification-bell></app-notification-bell>
+
+        <div class="dropdown account-dropdown">
+          <button class="nav-item dropdown-toggle account-btn" (mousedown)="toggleAccountDropdown($event)">
+            <img *ngIf="orgLogo" [src]="'http://localhost:8088/uploads/logos/' + orgLogo"
+              class="w-7 h-7 rounded-lg object-cover border border-gray-200 shadow-sm mr-2 pointer-events-none"
+              alt="Org Logo">
+            <mat-icon *ngIf="!orgLogo" class="pointer-events-none">account_circle</mat-icon>
+
+          </button>
+          <div class="dropdown-menu" [class.show]="isAccountDropdownOpen" (click)="$event.stopPropagation()">
+            <a *ngIf="isDonateur(currentUser$ | async)" routerLink="/mes-dons" routerLinkActive="active"
+              (click)="closeDropdowns()">
+              <mat-icon>card_giftcard</mat-icon> Mes Dons
+            </a>
+            <a *ngIf="isDonateur(currentUser$ | async)" routerLink="/historique-don" routerLinkActive="active"
+              (click)="closeDropdowns()">
+              <mat-icon>history</mat-icon> Historique
+            </a>
+            <a routerLink="/donateur/profil" routerLinkActive="active" (click)="closeDropdowns()">
+              <mat-icon>person</mat-icon> Profil
+            </a>
+
+            <!-- Lien Admin pour ADMIN (aussi dans le dropdown) -->
+            <a *ngIf="isAdmin(currentUser$ | async)" routerLink="/admin/dashboard" routerLinkActive="active"
+              (click)="closeDropdowns()">
+              <mat-icon>admin_panel_settings</mat-icon> Admin
+            </a>
+
+            <!-- Lien Gestion pour ORG -->
+            <a *ngIf="isOrg(currentUser$ | async)" routerLink="/management" routerLinkActive="active"
+              (click)="closeDropdowns()">
+              <mat-icon>dashboard</mat-icon> Gestion
+            </a>
+
+            <a *ngIf="isDonateur(currentUser$ | async)" routerLink="/donateur/notifications" routerLinkActive="active"
+              (click)="closeDropdowns()">
+              <mat-icon [matBadge]="notificationCount" matBadgeColor="warn" [matBadgeHidden]="notificationCount === 0">
+                notifications
+              </mat-icon>
+              Notifications
+            </a>
+            <button class="btn-deconnexion-dropdown" (click)="logout(); closeDropdowns()">
+              <mat-icon>logout</mat-icon> Déconnexion
+            </button>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+
+    <!-- Bouton Faire un don -->
+    <div class="don-button" *ngIf="isDonateur(currentUser$ | async)">
+      <button mat-raised-button color="warn" (click)="openDonModal()">
+        <mat-icon>volunteer_activism</mat-icon>
+        Faire un don
+      </button>
+    </div>
+  </div>
+</header>

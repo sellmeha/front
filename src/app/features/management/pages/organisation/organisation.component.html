@@ -1,0 +1,441 @@
+<div
+  class="min-h-screen bg-[conic-gradient(at_top_right,_var(--tw-gradient-stops))] from-slate-100 via-teal-50/30 to-slate-100 py-10 px-6 relative overflow-hidden"
+  *ngIf="!loading && organisation">
+
+  <!-- DEFAULT VIEW: Organization Details -->
+  <div *ngIf="currentView === 'default'" class="max-w-5xl mx-auto relative z-10">
+    <!-- Header Card -->
+    <div
+      class="bg-white rounded-[3rem] shadow-2xl shadow-teal-200/10 overflow-hidden border border-slate-100 relative mb-8">
+      <div class="bg-gradient-to-r from-teal-600 to-emerald-500 h-32 absolute top-0 left-0 right-0 z-0"></div>
+
+      <div class="pt-16 pb-10 px-10 relative z-10">
+        <div class="flex flex-col md:flex-row items-end gap-8">
+          <div class="relative group">
+            <div
+              class="w-40 h-40 rounded-[2.5rem] bg-white p-2 shadow-2xl border-4 border-white relative overflow-hidden">
+              <img *ngIf="logoPreviewUrl" [src]="logoPreviewUrl" alt="Logo"
+                class="w-full h-full object-contain rounded-[2rem]">
+              <div *ngIf="!logoPreviewUrl"
+                class="w-full h-full bg-slate-50 flex items-center justify-center rounded-[2rem]">
+                <mat-icon class="!text-6xl text-teal-100">business</mat-icon>
+              </div>
+            </div>
+            <div *ngIf="editMode"
+              class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center rounded-[2.5rem] transition-all cursor-pointer">
+              <input type="file" accept="image/*" (change)="onLogoSelected($event)" id="logo-upload-main"
+                class="hidden">
+              <label for="logo-upload-main"
+                class="text-white font-black text-xs uppercase tracking-widest flex flex-col items-center gap-2">
+                <mat-icon>photo_camera</mat-icon> Modifier
+              </label>
+            </div>
+          </div>
+
+          <div class="flex-1 pb-4">
+            <h1 class="text-4xl font-black text-slate-900 tracking-tight leading-none mb-4">{{ organisation.nom }}</h1>
+            <div class="flex flex-wrap items-center gap-3">
+              <div
+                [ngClass]="organisation.valide ? 'bg-teal-50 text-teal-600 border-teal-100' : 'bg-amber-50 text-amber-600 border-amber-100'"
+                class="flex items-center gap-2 px-4 py-1.5 rounded-full border font-black text-[10px] uppercase tracking-widest">
+                <mat-icon class="!text-xs h-4 w-4">{{ organisation.valide ? 'verified' : 'hourglass_empty' }}</mat-icon>
+                {{ organisation.valide ? 'Structure Certifiée' : 'Certification en cours' }}
+              </div>
+              <div
+                class="bg-slate-50 text-slate-400 border border-slate-100 px-4 py-1.5 rounded-full font-black text-[10px] uppercase tracking-widest">
+                UID: {{ organisation.id }}
+              </div>
+            </div>
+          </div>
+
+          <div class="pb-4">
+            <button *ngIf="!editMode" (click)="toggleEditMode()"
+              class="px-8 py-4 rounded-2xl bg-teal-600 text-white font-black text-sm shadow-xl shadow-teal-200 hover:scale-105 transition-all flex items-center gap-2">
+              <mat-icon>edit_note</mat-icon> Éditer le Profil
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit Mode Content -->
+    <div *ngIf="editMode" class="bg-white rounded-[3rem] shadow-2xl shadow-teal-200/5 p-10 border border-slate-100">
+      <div class="mb-12">
+        <h2 class="text-2xl font-black text-slate-900 flex items-center gap-3">
+          <span class="w-1.5 h-6 bg-pink-500 rounded-full"></span>
+          Paramètres Identitaires
+        </h2>
+        <p class="text-slate-400 font-bold text-xs mt-1">Configurez l'image de marque de votre organisation.</p>
+      </div>
+
+      <form class="grid grid-cols-1 md:grid-cols-2 gap-10">
+        <div class="space-y-6">
+          <div class="flex flex-col gap-2">
+            <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">Appellation
+              Publique</label>
+            <div class="relative group">
+              <mat-icon
+                class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-300 group-focus-within:text-teal-600 transition-colors">label</mat-icon>
+              <input type="text" name="nom" [(ngModel)]="orgForm.nom"
+                class="w-full bg-slate-50 border-2 border-slate-50 focus:border-teal-600 focus:bg-white p-4 pl-12 rounded-2xl font-black text-slate-800 outline-none transition-all"
+                placeholder="Nom de l'organisation">
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">Déclaration d'Intention
+              (Mission)</label>
+            <textarea name="description" rows="5" [(ngModel)]="orgForm.description"
+              class="w-full bg-slate-50 border-2 border-slate-50 focus:border-teal-600 focus:bg-white p-5 rounded-3xl font-bold text-slate-800 outline-none transition-all leading-relaxed"
+              placeholder="Décrivez votre impact social..."></textarea>
+          </div>
+        </div>
+
+        <div class="space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="flex flex-col gap-2">
+              <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">Email Contact</label>
+              <div class="relative group">
+                <mat-icon class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-300">alternate_email</mat-icon>
+                <input type="email" name="email" [(ngModel)]="orgForm.email"
+                  class="w-full bg-slate-50 border-2 border-slate-50 focus:border-teal-600 focus:bg-white p-3.5 pl-12 rounded-2xl font-black text-slate-800 outline-none transition-all text-xs">
+              </div>
+            </div>
+            <div class="flex flex-col gap-2">
+              <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">Support Ligne</label>
+              <div class="relative group">
+                <mat-icon class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-300">headset_mic</mat-icon>
+                <input type="text" name="telephone" [(ngModel)]="orgForm.telephone"
+                  class="w-full bg-slate-50 border-2 border-slate-50 focus:border-teal-600 focus:bg-white p-3.5 pl-12 rounded-2xl font-black text-slate-800 outline-none transition-all text-xs">
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">Présence Web</label>
+            <div class="relative group">
+              <mat-icon class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-300">language</mat-icon>
+              <input type="text" name="siteWeb" [(ngModel)]="orgForm.siteWeb"
+                class="w-full bg-slate-50 border-2 border-slate-50 focus:border-teal-600 focus:bg-white p-3.5 pl-12 rounded-2xl font-black text-slate-800 outline-none transition-all text-xs"
+                placeholder="https://...">
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">Siège Social</label>
+            <div class="relative group">
+              <mat-icon class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-300">location_on</mat-icon>
+              <input type="text" name="localisation" [(ngModel)]="orgForm.localisation"
+                class="w-full bg-slate-50 border-2 border-slate-50 focus:border-teal-600 focus:bg-white p-3.5 pl-12 rounded-2xl font-black text-slate-800 outline-none transition-all text-xs">
+            </div>
+          </div>
+        </div>
+
+        <div class="md:col-span-2 flex items-center justify-between pt-8 border-t border-slate-50">
+          <button type="button" (click)="toggleEditMode()"
+            class="text-slate-400 font-black text-xs uppercase hover:text-slate-900 transition-colors">Annuler les
+            changements</button>
+          <div class="flex gap-4">
+            <button type="submit" (click)="saveOrganisation()" [disabled]="orgLoading"
+              class="px-10 py-4 rounded-2xl bg-teal-600 text-white font-black text-sm shadow-xl shadow-teal-200 hover:scale-105 transition-all flex items-center gap-3">
+              <mat-spinner *ngIf="orgLoading" diameter="20" color="accent"></mat-spinner>
+              <mat-icon *ngIf="!orgLoading">verified</mat-icon>
+              Confirmer la Mise à jour
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- View Mode Details -->
+    <div *ngIf="!editMode" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <!-- Contact Info -->
+      <div
+        class="bg-white rounded-[2.5rem] shadow-xl shadow-slate-200/50 p-8 border border-slate-100 flex flex-col gap-6">
+        <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest">Canaux Officiels</h3>
+
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center">
+            <mat-icon>alternate_email</mat-icon>
+          </div>
+          <div>
+            <p class="text-[10px] font-black text-slate-400 uppercase leading-none mb-1">Email</p>
+            <p class="text-xs font-black text-slate-800 tracking-tight">{{ organisation.email || 'Non renseigné' }}</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-pink-50 text-pink-600 flex items-center justify-center">
+            <mat-icon>local_phone</mat-icon>
+          </div>
+          <div>
+            <p class="text-[10px] font-black text-slate-400 uppercase leading-none mb-1">Téléphone</p>
+            <p class="text-xs font-black text-slate-800 tracking-tight">{{ organisation.telephone || 'Non renseigné' }}
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center">
+            <mat-icon>device_hub</mat-icon>
+          </div>
+          <div>
+            <p class="text-[10px] font-black text-slate-400 uppercase leading-none mb-1">Site Web</p>
+            <p class="text-xs font-black text-teal-600 tracking-tight">
+              <a *ngIf="organisation.siteWeb" [href]="organisation.siteWeb" target="_blank">{{ organisation.siteWeb
+                }}</a>
+              <span *ngIf="!organisation.siteWeb">N/A</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- About Section -->
+      <div class="md:col-span-2 bg-white rounded-[2.5rem] shadow-xl shadow-slate-200/50 p-10 border border-slate-100">
+        <div class="flex items-center justify-between mb-8">
+          <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest">Notre Mission d'Impact</h3>
+          <div class="w-1.5 h-6 bg-teal-600 rounded-full"></div>
+        </div>
+        <p
+          class="text-slate-700 font-bold leading-relaxed text-lg italic bg-slate-50/50 p-6 rounded-3xl border border-slate-100">
+          " {{ organisation.description || 'Aucune mission renseignée pour le moment. Définissez votre vision dans les
+          paramètres.' }} "
+        </p>
+        <div class="mt-8 flex items-center gap-4 text-slate-400">
+          <mat-icon class="!text-sm">location_on</mat-icon>
+          <span class="text-xs font-black uppercase tracking-tighter">{{ organisation.localisation || 'Localisation non
+            définie' }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECTS VIEW: Projects Only -->
+  <div *ngIf="currentView === 'projects'" class="max-w-6xl mx-auto relative z-10">
+    <!-- Page Header -->
+    <div class="mb-10 flex items-center justify-between">
+      <div class="flex items-center gap-6">
+        <div class="w-14 h-14 rounded-2xl bg-white shadow-xl flex items-center justify-center text-teal-600">
+          <mat-icon class="!text-3xl">hub</mat-icon>
+        </div>
+        <div>
+          <h1 class="text-3xl font-black text-slate-900 tracking-tight">Répertoire des <span
+              class="text-teal-600">Projets</span></h1>
+          <p class="text-slate-400 font-bold mt-1 uppercase tracking-widest text-[10px]">Gestion des campagnes
+            d'impact</p>
+        </div>
+      </div>
+      <button mat-flat-button color="primary" routerLink="/management/project/new"
+        class="!rounded-2xl !bg-teal-600 !text-white !px-8 !py-6 !font-black !shadow-xl hover:!scale-105 transition-all">
+        <mat-icon class="mr-2">add_circle</mat-icon> Lancer un Projet
+      </button>
+    </div>
+
+    <!-- Loading State -->
+    <div *ngIf="projectsLoading"
+      class="flex flex-col items-center justify-center py-20 bg-white/40 backdrop-blur-md rounded-[3rem] border border-white">
+      <mat-spinner diameter="50" color="accent"></mat-spinner>
+      <p class="mt-4 font-black text-slate-900 uppercase tracking-tighter text-sm">Synchronisation des archives...
+      </p>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="!projectsLoading && projets.length === 0"
+      class="flex flex-col items-center justify-center py-20 bg-white/40 backdrop-blur-md rounded-[3rem] border border-white shadow-2xl">
+      <div class="w-24 h-24 rounded-full bg-slate-50 flex items-center justify-center mb-6">
+        <mat-icon class="!text-5xl text-teal-100">folder_open</mat-icon>
+      </div>
+      <h3 class="text-2xl font-black text-slate-800">Aucun projet actif</h3>
+      <p class="text-slate-400 font-bold text-sm mt-2 max-w-sm text-center">Votre organisation ne supervise aucun
+        projet pour le moment. Commencez votre mission dès maintenant.</p>
+      <button mat-flat-button color="primary" routerLink="/management/project/new"
+        class="mt-8 !rounded-2xl !bg-teal-600 !px-8 !py-5 font-black hover:!scale-105 transition-transform shadow-lg shadow-teal-200">
+        Créer mon premier projet
+      </button>
+    </div>
+
+    <!-- Projects Grid -->
+    <div *ngIf="!projectsLoading && projets.length > 0" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div class="group relative bg-white rounded-[2.5rem] shadow-xl shadow-slate-200/50 border border-slate-100 overflow-hidden transform hover:-translate-y-2 transition-all duration-300"
+        *ngFor="let projet of projets">
+
+        <!-- Status Badge Overlay -->
+        <div class="absolute top-4 right-4 z-20">
+          <span [ngClass]="{
+            'bg-teal-500 text-white shadow-teal-200': projet.statut === 'ACTIF' || projet.statut === 'OUVERT',
+            'bg-slate-800 text-white shadow-slate-300': projet.statut === 'TERMINE' || projet.statut === 'FERME',
+            'bg-amber-500 text-white shadow-amber-200': projet.statut === 'ATTENTE' || projet.statut === 'BROUILLON'
+          }" class="px-4 py-1.5 rounded-full font-black text-[9px] uppercase tracking-widest shadow-lg">
+            {{ projet.statut }}
+          </span>
+        </div>
+
+        <!-- Card Hero (Image/Icon) -->
+        <div class="h-48 relative overflow-hidden bg-slate-50">
+          <img *ngIf="projet.image" [src]="getProjectImageUrl(projet.image)" [alt]="projet.titre"
+            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+          <div *ngIf="!projet.image"
+            class="w-full h-full flex items-center justify-center text-teal-100 italic">
+            <mat-icon class="!text-7xl">camera_enhance</mat-icon>
+          </div>
+          <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-white to-transparent"></div>
+        </div>
+
+        <!-- Content Area -->
+        <div class="p-8 pb-32 relative">
+          <h3
+            class="text-lg font-black text-slate-800 mb-3 tracking-tight group-hover:text-teal-600 transition-colors">
+            {{ projet.titre }}</h3>
+          <p class="text-slate-400 font-bold text-xs line-clamp-2 leading-relaxed mb-6 h-10">{{
+            projet.description }}</p>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div class="bg-slate-50 p-3 rounded-2xl flex flex-col gap-1">
+              <span class="text-[9px] font-black text-slate-400 uppercase tracking-wider">Objectif</span>
+              <span class="text-xs font-black text-teal-600">{{ projet.objectifFinancier | number:'1.0-0'
+                }} MRU</span>
+            </div>
+            <div class="bg-slate-50 p-3 rounded-2xl flex flex-col gap-1">
+              <span class="text-[9px] font-black text-slate-400 uppercase tracking-wider">Échéance</span>
+              <span class="text-xs font-black text-slate-600">{{ projet.dateFin | date:'MMM yyyy'
+                }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fixed Action Bar -->
+        <div
+          class="absolute inset-x-0 bottom-0 p-6 bg-slate-50/50 backdrop-blur-sm border-t border-slate-100 flex items-center justify-between">
+          <button mat-flat-button [routerLink]="['/management/project/edit', projet.id]"
+            class="!min-w-0 !px-6 !py-2 !rounded-xl !bg-white !text-teal-600 !font-black !text-xs !shadow-sm hover:!bg-teal-600 hover:!text-white transition-all">
+            Modifier
+          </button>
+          <button mat-icon-button (click)="deleteProjet(projet.id!)"
+            class="!text-pink-100 hover:!text-pink-600 transition-colors">
+            <mat-icon>delete_forever</mat-icon>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACTIVITIES VIEW: Activities Only -->
+  <div *ngIf="currentView === 'activities'" class="max-w-6xl mx-auto relative z-10">
+    <!-- Page Header -->
+    <div class="mb-10 flex items-center justify-between">
+      <div class="flex items-center gap-6">
+        <div class="w-14 h-14 rounded-2xl bg-white shadow-xl flex items-center justify-center text-amber-600">
+          <mat-icon class="!text-3xl">auto_awesome</mat-icon>
+        </div>
+        <div>
+          <h1 class="text-3xl font-black text-slate-900 tracking-tight">Agenda des <span
+              class="text-amber-600">Activités</span></h1>
+          <p class="text-slate-400 font-bold mt-1 uppercase tracking-widest text-[10px]">Planification &
+            Événements Communautaires</p>
+        </div>
+      </div>
+      <button mat-flat-button color="accent" routerLink="/management/activity/new"
+        class="!rounded-2xl !bg-amber-500 !text-white !px-8 !py-6 !font-black !shadow-xl hover:!scale-105 transition-all">
+        <mat-icon class="mr-2">add_location_alt</mat-icon> Créer une Activité
+      </button>
+    </div>
+
+    <!-- Loading State -->
+    <div *ngIf="activitiesLoading"
+      class="flex flex-col items-center justify-center py-20 bg-white/40 backdrop-blur-md rounded-[3rem] border border-white">
+      <mat-spinner diameter="50" color="primary"></mat-spinner>
+      <p class="mt-4 font-black text-slate-900 uppercase tracking-tighter text-sm">Chargement du calendrier...</p>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="!activitiesLoading && activites.length === 0"
+      class="flex flex-col items-center justify-center py-20 bg-white/40 backdrop-blur-md rounded-[3rem] border border-white shadow-2xl">
+      <div class="w-24 h-24 rounded-full bg-slate-50 flex items-center justify-center mb-6">
+        <mat-icon class="!text-5xl text-amber-100">event_busy</mat-icon>
+      </div>
+      <h3 class="text-2xl font-black text-slate-800">Aucun événement planifié</h3>
+      <p class="text-slate-400 font-bold text-sm mt-2 max-w-sm text-center">Mobilisez votre communauté en créant
+        des événements et des activités sur le terrain.</p>
+      <button mat-flat-button color="accent" routerLink="/management/activity/new"
+        class="mt-8 !rounded-2xl !bg-amber-500 !px-8 !py-5 font-black hover:!scale-105 transition-transform shadow-lg shadow-amber-200">
+        Planifier le 1er Event
+      </button>
+    </div>
+
+    <!-- Activities Grid -->
+    <div *ngIf="!activitiesLoading && activites.length > 0" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div class="group relative bg-white rounded-[2.5rem] shadow-xl shadow-slate-200/50 border border-slate-100 overflow-hidden transform hover:-translate-y-2 transition-all duration-300"
+        *ngFor="let activite of activites">
+
+        <!-- Date Overlay (Glassmorphism) -->
+        <div
+          class="absolute top-4 left-4 z-20 bg-white/80 backdrop-blur-md p-2 px-4 rounded-2xl shadow-lg border border-white/50 flex flex-col items-center">
+          <span class="text-[9px] font-black text-amber-600 uppercase">{{ activite.dateDebut | date:'MMM'
+            }}</span>
+          <span class="text-xl font-black text-slate-800 leading-none">{{ activite.dateDebut | date:'dd'
+            }}</span>
+        </div>
+
+        <!-- Card Hero (Image/Icon) -->
+        <div class="h-48 relative overflow-hidden bg-slate-50">
+          <img *ngIf="activite.image" [src]="getActivityImageUrl(activite.image)" [alt]="activite.titre"
+            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+          <div *ngIf="!activite.image" class="w-full h-full flex items-center justify-center text-amber-100">
+            <mat-icon class="!text-7xl">celebration</mat-icon>
+          </div>
+        </div>
+
+        <!-- Content Area -->
+        <div class="p-8 pb-32">
+          <h3
+            class="text-lg font-black text-slate-800 mb-3 tracking-tight group-hover:text-amber-600 transition-colors">
+            {{ activite.titre }}</h3>
+          <p class="text-slate-400 font-bold text-xs line-clamp-2 leading-relaxed mb-6 h-10">{{
+            activite.description || 'Action humanitaire et engagement solidaire pour le développement
+            local.' }}</p>
+
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center gap-3 text-slate-500">
+              <div class="p-2 rounded-xl bg-slate-50 text-slate-400">
+                <mat-icon class="!text-sm h-4 w-4">schedule</mat-icon>
+              </div>
+              <span class="text-[11px] font-black">Debut: {{ activite.dateDebut | date:'short' }}</span>
+            </div>
+            <div class="flex items-center gap-3 text-slate-500">
+              <div class="p-2 rounded-xl bg-slate-50 text-slate-400">
+                <mat-icon class="!text-sm h-4 w-4">location_pin</mat-icon>
+              </div>
+              <span class="text-[11px] font-black max-w-[180px] truncate">Lat: {{
+                activite.latitude?.toFixed(4) }} | Lon: {{ activite.longitude?.toFixed(4) }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fixed Action Bar -->
+        <div
+          class="absolute inset-x-0 bottom-0 p-6 bg-slate-50/50 backdrop-blur-sm border-t border-slate-100 flex items-center justify-between">
+          <button mat-flat-button [routerLink]="['/management/activity/edit', activite.id]"
+            class="!min-w-0 !px-6 !py-2 !rounded-xl !bg-white !text-amber-600 !font-black !text-xs !shadow-sm hover:!bg-amber-500 hover:!text-white transition-all">
+            Éditer
+          </button>
+          <button mat-icon-button (click)="deleteActivite(activite.id!)"
+            class="!text-pink-100 hover:!text-pink-600 transition-colors">
+            <mat-icon>delete_forever</mat-icon>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Loading State Overlay -->
+<div *ngIf="loading" class="fixed inset-0 bg-slate-50 z-50 flex flex-col items-center justify-center">
+  <div class="relative">
+    <div class="w-24 h-24 rounded-full border-4 border-slate-200 border-t-teal-600 animate-spin"></div>
+    <div class="absolute inset-0 flex items-center justify-center">
+      <mat-icon class="!text-3xl text-teal-600">business</mat-icon>
+    </div>
+  </div>
+  <p class="mt-8 font-black text-slate-900 uppercase tracking-widest text-xs">Synchronisation des données...</p>
+</div>

@@ -1,0 +1,28 @@
+import { NgModule } from '@angular/core';
+import { RouterModule, Routes } from '@angular/router';
+import { HomeComponent } from './pages/home/home.component';
+import { InscriptionComponent } from './pages/inscription/inscription.component';
+import { ImpactComponent } from './pages/impact/impact.component';
+import { FaireDonComponent } from './pages/faire-don/faire-don.component';
+
+const routes: Routes = [
+  // Route par défaut : affiche la page d'accueil
+  { path: '', component: HomeComponent },
+
+  // Autres pages
+  { path: 'faire-don', component: FaireDonComponent },
+  { path: 'inscription', component: InscriptionComponent },
+  { path: 'impact', component: ImpactComponent },
+
+  // Redirection pour routes inconnues
+  { path: '**', redirectTo: '' },
+];
+
+@NgModule({
+  imports: [RouterModule.forChild(routes)],
+  exports: [RouterModule],
+})
+export class DonateurRoutingModule {}
+
+
+

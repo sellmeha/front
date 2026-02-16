@@ -1,0 +1,52 @@
+<div class="chat-wrapper">
+  <!-- Floating Button -->
+  <button class="chat-toggle-btn" (click)="toggleChat()" [class.open]="isOpen">
+    <mat-icon *ngIf="!isOpen">chat</mat-icon>
+    <mat-icon *ngIf="isOpen">close</mat-icon>
+  </button>
+
+  <!-- Chat Window -->
+  <div class="chat-window" [class.open]="isOpen">
+    <div class="chat-header">
+      <div class="header-info">
+        <div class="bot-avatar">
+          <mat-icon>smart_toy</mat-icon>
+        </div>
+        <div class="bot-name">
+          <h3>Khayriati Assistant</h3>
+          <span class="status">En ligne</span>
+        </div>
+      </div>
+      <button class="new-chat-btn" (click)="clearChat()" title="Nouvelle discussion">
+        <mat-icon>refresh</mat-icon>
+      </button>
+    </div>
+
+    <div class="chat-body">
+      <div class="message-list">
+        <div *ngFor="let msg of messages" class="message-item" [class.user]="msg.isUser">
+          <div class="message-bubble" [innerHTML]="msg.html || msg.text">
+          </div>
+          <div class="message-time">
+            {{ msg.timestamp | date:'HH:mm' }}
+          </div>
+        </div>
+        <div *ngIf="isTyping" class="message-item">
+          <div class="message-bubble typing">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chat-footer">
+      <input type="text" [(ngModel)]="newMessage" (keyup.enter)="sendMessage()" placeholder="Posez votre question..."
+        [disabled]="isTyping">
+      <button (click)="sendMessage()" [disabled]="!newMessage.trim() || isTyping">
+        <mat-icon>send</mat-icon>
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,191 @@
+<div class="organisations-page">
+  <div class="container">
+    <div class="header-section mb-16">
+      <h1 class="text-deep-turquoise">Nos Organisations Partenaires</h1>
+      <p class="text-gray-600">Découvrez les organisations dévouées qui transforment vos dons en actions concrètes pour
+        un impact durable.</p>
+    </div>
+
+    <div *ngIf="loading" class="loading-state">
+      <mat-spinner diameter="60" color="primary"></mat-spinner>
+      <p class="mt-6 font-bold text-deep-turquoise">Chargement des organisations...</p>
+    </div>
+
+    <div *ngIf="!loading && organisations.length === 0" class="empty-state">
+      <mat-icon class="text-gray-300 transform scale-150 mb-6">business_off</mat-icon>
+      <h3 class="text-deep-turquoise font-bold">Aucune organisation trouvée</h3>
+      <p class="text-gray-500">Revenez plus tard pour découvrir nos futurs partenaires.</p>
+    </div>
+
+    <div class="organisations-grid" *ngIf="!loading && organisations.length > 0">
+      <div class="organisation-card" *ngFor="let org of organisations">
+        <div class="card-header">
+          <div class="logo-container">
+            <img *ngIf="org.logo && !shouldShowIcon(org)" [src]="getLogoUrl(org.logo)" [alt]="org.nom" class="org-logo"
+              (error)="onImageError($event, org.id || undefined)">
+            <mat-icon *ngIf="shouldShowIcon(org)" class="default-icon">business</mat-icon>
+          </div>
+          <div class="verified-badge" *ngIf="org.statutVerifie" title="Organisation vérifiée">
+            <mat-icon>verified</mat-icon>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <h3>{{ org.nom }}</h3>
+          <div class="info-item">
+            <mat-icon>location_on</mat-icon>
+            <span>{{ org.localisation || 'Mauritanie' }}</span>
+          </div>
+          <p class="description">{{ org.description || 'Une organisation engagée pour le bien-être de la communauté.' }}
+          </p>
+        </div>
+
+        <div class="card-footer">
+          <div class="contact-links">
+            <a [href]="'mailto:' + org.email" *ngIf="org.email" title="Envoyer un email">
+              <mat-icon>email</mat-icon>
+            </a>
+            <a [href]="org.siteWeb" target="_blank" *ngIf="org.siteWeb" title="Visiter le site web">
+              <mat-icon>language</mat-icon>
+            </a>
+            <a [href]="'tel:' + org.telephone" *ngIf="org.telephone" title="Appeler">
+              <mat-icon>phone</mat-icon>
+            </a>
+          </div>
+          <button mat-flat-button [routerLink]="['/faire-don']" class="btn-support-elegant">
+            <mat-icon>volunteer_activism</mat-icon>
+            Soutenir
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section Projets -->
+    <div class="projects-section mt-24" id="projets" #projetsSection>
+      <div class="section-header">
+        <h2><mat-icon>folder_open</mat-icon> Projets de Solidarité</h2>
+      </div>
+
+      <div *ngIf="loadingProjects" class="loading-state">
+        <mat-spinner diameter="50" color="accent"></mat-spinner>
+        <p class="mt-6 text-deep-turquoise font-medium">Récupération des projets en cours...</p>
+      </div>
+
+      <div *ngIf="!loadingProjects && projects.length === 0" class="empty-state">
+        <mat-icon class="text-gray-300 transform scale-125 mb-4">folder_off</mat-icon>
+        <h3 class="text-deep-turquoise">Tous nos projets ont été financés !</h3>
+        <p class="text-gray-500">D'autres initiatives arrivent bientôt.</p>
+      </div>
+
+      <div class="grouped-projects" *ngIf="!loadingProjects && projects.length > 0">
+        <div class="org-project-group" *ngFor="let group of getGroupedProjects()">
+          <div class="org-header-mini">
+            <div class="mini-logo">
+              <img *ngIf="group.logo" [src]="getLogoUrl(group.logo)" [alt]="group.organisationNom">
+              <mat-icon *ngIf="!group.logo">business</mat-icon>
+            </div>
+            <h3>{{ group.organisationNom }}</h3>
+          </div>
+
+          <div class="projects-grid">
+            <div class="project-card" *ngFor="let project of group.projects">
+              <div class="project-image relative">
+                <img [src]="getProjectImage(project.image)" [alt]="project.titre" class="w-full h-full object-cover">
+                <div class="absolute top-4 right-4 shadow-lg">
+                  <span class="project-status" [class.active]="project.statut === 'ACTIF'">
+                    <mat-icon class="mr-1">circle</mat-icon> {{ project.statut }}
+                  </span>
+                </div>
+              </div>
+              <div class="project-content">
+                <h3 class="line-clamp-1">{{ project.titre }}</h3>
+                <p class="project-description text-gray-500 mb-6">{{ project.description | slice:0:150 }}{{
+                  project.description.length
+                  > 150 ? '...' : '' }}</p>
+
+                <div class="flex items-center justify-between mb-8">
+                  <span class="project-goal flex items-center">
+                    <mat-icon class="mr-2 text-soft-peach">savings</mat-icon>
+                    <span class="text-deep-turquoise font-bold">{{ project.objectifFinancier | number }} MRU</span>
+                  </span>
+                </div>
+
+                <button mat-flat-button (click)="faireDonProjet(project.id)" class="btn-support-elegant w-full">
+                  <mat-icon>favorite</mat-icon>
+                  Contribuer à ce projet
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section Activités -->
+    <div class="activities-section mt-24" id="activites" #activitesSection>
+      <div class="section-header">
+        <h2><mat-icon>auto_awesome</mat-icon> Réalisations Récentes</h2>
+      </div>
+
+      <div *ngIf="loadingActivities" class="loading-state">
+        <mat-spinner diameter="50"></mat-spinner>
+        <p class="mt-6 text-deep-turquoise font-medium">Chargement des activités...</p>
+      </div>
+
+      <div *ngIf="!loadingActivities && activities.length === 0" class="empty-state">
+        <mat-icon class="text-gray-300 transform scale-125 mb-4">event_busy</mat-icon>
+        <h3 class="text-deep-turquoise">Aucune activité récente</h3>
+      </div>
+
+      <div class="grouped-activities" *ngIf="!loadingActivities && activities.length > 0">
+        <div class="org-activity-group" *ngFor="let group of getGroupedActivities()">
+          <div class="org-header-mini">
+            <div class="mini-logo">
+              <img *ngIf="group.logo" [src]="getLogoUrl(group.logo)" [alt]="group.organisationNom">
+              <mat-icon *ngIf="!group.logo">business</mat-icon>
+            </div>
+            <h3>{{ group.organisationNom }}</h3>
+          </div>
+
+          <div class="activities-list">
+            <div class="activity-item-horizontal flex items-center" *ngFor="let activity of group.activities">
+              <div class="activity-image-wrapper">
+                <img [src]="getActivityImage(activity.image)" [alt]="activity.titre">
+                <div class="date-badge-mini">
+                  <span class="day">{{ activity.dateDebut | date:'dd' }}</span>
+                  <span class="month">{{ activity.dateDebut | date:'MMM' }}</span>
+                </div>
+              </div>
+
+              <div class="activity-details ml-8 flex-1">
+                <div class="meta-row mb-2">
+                  <span class="location-badge opacity-70">
+                    <mat-icon class="w-4 h-4">location_on</mat-icon> Nouakchott
+                  </span>
+                </div>
+                <h3 class="text-2xl font-extrabold text-deep-turquoise mb-4">{{ activity.titre }}</h3>
+                <p class="description max-w-2xl text-gray-600 leading-relaxed">{{ activity.description | slice:0:150
+                  }}{{
+                  (activity.description?.length ?? 0) > 150
+                  ? '...' : '' }}</p>
+              </div>
+
+              <div class="activity-actions ml-8 pl-8 border-l border-gray-100 flex flex-col items-end min-w-[220px]">
+                <div class="goal-info mb-6" *ngIf="activity.objectifFinancier">
+                  <span class="label text-gray-400 font-bold uppercase tracking-wider text-[10px]">Objectif
+                    Atteint</span>
+                  <span class="amount text-2xl font-black text-deep-turquoise">{{ activity.objectifFinancier | number }}
+                    MRU</span>
+                </div>
+                <button mat-flat-button (click)="faireDonActivite(activity.id)" class="btn-support-elegant">
+                  <mat-icon>volunteer_activism</mat-icon>
+                  Soutenir à nouveau
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,86 @@
+<nav class="fixed top-0 inset-x-0 z-50 transition-all duration-300 pointer-events-none">
+  <div class="max-w-7xl mx-auto px-6 py-4 pointer-events-auto">
+    <div
+      class="bg-white/80 backdrop-blur-xl border border-white/20 shadow-2xl shadow-teal-900/5 rounded-[2rem] px-8 py-3 flex items-center justify-between">
+
+      <!-- Brand Identity -->
+      <a routerLink="/" class="flex items-center gap-3 group">
+        <div
+          class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-600 to-emerald-500 flex items-center justify-center text-white shadow-lg shadow-teal-200/50 group-hover:rotate-12 transition-transform">
+          <mat-icon class="!text-xl">volunteer_activism</mat-icon>
+        </div>
+        <span class="text-xl font-black text-slate-900 tracking-tighter">Awon<span class="text-teal-600">.</span></span>
+      </a>
+
+      <!-- Navigation Links -->
+      <ul class="hidden md:flex items-center gap-10">
+        <li>
+          <a routerLink="/" routerLinkActive="text-teal-600" [routerLinkActiveOptions]="{exact: true}"
+            class="text-[11px] font-black uppercase tracking-widest text-slate-500 hover:text-teal-600 transition-colors">Accueil</a>
+        </li>
+        <li>
+          <a routerLink="/faire-don" routerLinkActive="text-teal-600"
+            class="text-[11px] font-black uppercase tracking-widest text-slate-500 hover:text-teal-600 transition-colors">Contribuer</a>
+        </li>
+        <li>
+          <a routerLink="/impact" routerLinkActive="text-teal-600"
+            class="text-[11px] font-black uppercase tracking-widest text-slate-500 hover:text-teal-600 transition-colors">Impact</a>
+        </li>
+      </ul>
+
+      <!-- User Actions -->
+      <div class="flex items-center gap-4">
+        <ng-container *ngIf="isLoggedIn">
+          <div class="relative">
+            <button (click)="toggleDropdown()"
+              class="flex items-center gap-3 pl-2 pr-4 py-1.5 rounded-full bg-slate-50 border border-slate-100 hover:bg-white hover:shadow-md transition-all group">
+              <div
+                class="w-8 h-8 rounded-full bg-teal-600 text-white flex items-center justify-center font-black text-xs uppercase tracking-tighter">
+                {{ userInitials || 'A' }}
+              </div>
+              <span class="text-[10px] font-black text-slate-600 uppercase tracking-widest hidden lg:block">Mon
+                Espace</span>
+              <mat-icon class="!text-sm text-slate-400">expand_more</mat-icon>
+            </button>
+
+            <!-- Dropdown Menu -->
+            <div *ngIf="isDropdownOpen"
+              class="absolute top-full right-0 mt-4 w-60 bg-white rounded-3xl shadow-2xl border border-slate-100 p-2 animate-fadeIn z-50">
+              <div class="px-6 py-4 border-b border-slate-50 mb-2">
+                <p class="text-[9px] font-black text-slate-400 uppercase tracking-widest mb-1">Session Active</p>
+                <p class="text-xs font-black text-slate-900 truncate">{{ userName }}</p>
+              </div>
+              <a routerLink="/mes-dons"
+                class="flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-slate-50 text-slate-600 hover:text-teal-600 transition-all">
+                <mat-icon class="!text-lg">history</mat-icon>
+                <span class="text-[11px] font-black uppercase tracking-tighter">Mes Dons</span>
+              </a>
+              <a routerLink="/donateur/profil"
+                class="flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-slate-50 text-slate-600 hover:text-teal-600 transition-all">
+                <mat-icon class="!text-lg">account_circle</mat-icon>
+                <span class="text-[11px] font-black uppercase tracking-tighter">Profil & Stats</span>
+              </a>
+              <div class="mt-2 pt-2 border-t border-slate-50">
+                <button (click)="logout()"
+                  class="w-full flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-pink-50 text-pink-500 transition-all">
+                  <mat-icon class="!text-lg">logout</mat-icon>
+                  <span class="text-[11px] font-black uppercase tracking-tighter">Déconnexion</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </ng-container>
+
+        <ng-container *ngIf="!isLoggedIn">
+          <a routerLink="/connexion"
+            class="text-[10px] font-black uppercase tracking-widest text-slate-600 hover:text-teal-600 px-4 transition-colors">Connexion</a>
+          <a routerLink="/inscription"
+            class="px-6 py-3 rounded-2xl bg-teal-600 text-white font-black text-[10px] uppercase tracking-widest shadow-lg shadow-teal-200 hover:scale-105 active:scale-95 transition-all">
+            Rejoindre
+          </a>
+        </ng-container>
+      </div>
+
+    </div>
+  </div>
+</nav>

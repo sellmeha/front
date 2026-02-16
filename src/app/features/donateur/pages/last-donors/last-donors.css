@@ -1,0 +1,17 @@
+.last-donors-item {
+  background: #f8f8f8;
+  margin: 8px 0;
+  padding: 12px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.item--icon svg {
+  width: 30px;
+  height: 30px;
+  fill: #59b35a;
+}
+
+.item--message {
+  font-size: 14px;
+}

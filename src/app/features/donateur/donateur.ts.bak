@@ -1,0 +1,11 @@
+import { Component } from '@angular/core';
+
+@Component({
+  selector: 'app-donateur',
+  standalone: false,
+  templateUrl: './donateur.html',
+  styleUrl: './donateur.css'
+})
+export class Donateur {
+
+}

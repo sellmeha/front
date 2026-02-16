@@ -1,0 +1,277 @@
+<div
+    class="min-h-screen bg-[conic-gradient(at_top_right,_var(--tw-gradient-stops))] from-slate-100 via-teal-50/30 to-slate-100 py-10 px-6 relative overflow-hidden">
+
+    <!-- Background Atmospheric Elements -->
+    <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
+        <div
+            class="absolute top-[-10%] right-[-5%] w-[600px] h-[600px] rounded-full bg-teal-400/10 blur-[120px] animate-blob">
+        </div>
+        <div
+            class="absolute bottom-[10%] left-[-10%] w-[500px] h-[500px] rounded-full bg-pink-400/10 blur-[120px] animate-blob animation-delay-2000">
+        </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto relative z-10">
+        <!-- Header Section -->
+        <div class="mb-10 flex items-center justify-between">
+            <div class="flex items-center gap-6">
+                <div class="w-14 h-14 rounded-2xl bg-white shadow-xl flex items-center justify-center text-teal-600">
+                    <mat-icon class="!text-3xl">insights</mat-icon>
+                </div>
+                <div>
+                    <h1 class="text-3xl font-black text-slate-900 tracking-tight">Poste de <span
+                            class="text-teal-600">Pilotage</span></h1>
+                    <p class="text-slate-400 font-bold mt-1 uppercase tracking-widest text-[10px]">Supervision d'Impact
+                        · {{ organisation?.nom }}</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <button mat-flat-button (click)="loadData()" [disabled]="loading"
+                    class="!rounded-2xl !bg-white !text-teal-600 !px-4 !py-5 !font-black !shadow-lg hover:!scale-105 transition-transform">
+                    <mat-icon class="mr-1">sync</mat-icon> Actualiser
+                </button>
+            </div>
+        </div>
+
+        <!-- Loading Spinner Overlay -->
+        <div *ngIf="loading"
+            class="flex flex-col items-center justify-center py-20 bg-white/40 backdrop-blur-md rounded-[3rem] border border-white shadow-2xl">
+            <mat-spinner diameter="50" color="accent"></mat-spinner>
+            <p class="mt-4 font-black text-slate-900 uppercase tracking-tighter text-sm">Calcul des metrics...</p>
+        </div>
+
+        <ng-container *ngIf="!loading">
+            <!-- Strategic Metrics Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
+                <!-- Received Donations (VIBRANT) -->
+                <div
+                    class="col-span-1 md:col-span-2 group relative overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-teal-600 to-emerald-500 p-8 shadow-2xl shadow-teal-200/50 transform hover:-translate-y-1 transition-all">
+                    <div
+                        class="absolute -right-10 -top-10 w-40 h-40 bg-white/10 rounded-full blur-3xl group-hover:scale-150 transition-transform">
+                    </div>
+                    <div class="flex flex-col h-full relative z-10 text-white">
+                        <div class="flex items-center justify-between mb-8">
+                            <span class="text-[11px] font-black uppercase tracking-[0.2em] opacity-80">Ressources
+                                Collectées</span>
+                            <div class="p-3 rounded-2xl bg-white/20 backdrop-blur-md">
+                                <mat-icon class="!text-2xl">volunteer_activism</mat-icon>
+                            </div>
+                        </div>
+                        <div class="mt-auto">
+                            <h3 class="text-5xl font-black tracking-tighter mb-2">{{ totalDons | number:'1.0-0' }} <span
+                                    class="text-2xl opacity-60">MRU</span></h3>
+                            <div
+                                class="flex items-center gap-2 text-teal-100 font-bold text-xs bg-black/10 w-fit px-3 py-1 rounded-full">
+                                <mat-icon class="!text-sm h-3.5 w-3.5">trending_up</mat-icon> {{ dons.length }}
+                                contributions reçues
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projects Glass Card -->
+                <a routerLink="/management/projects"
+                    class="group relative overflow-hidden rounded-[2.5rem] bg-white p-7 shadow-xl shadow-slate-200/50 border border-slate-100 transform hover:-translate-y-1 transition-all">
+                    <div class="flex flex-col h-full">
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="p-3 rounded-2xl bg-pink-50 text-pink-600">
+                                <mat-icon class="!text-2xl">hub</mat-icon>
+                            </div>
+                            <span
+                                class="text-[10px] font-black uppercase tracking-[0.15em] text-slate-400">Projets</span>
+                        </div>
+                        <h3 class="text-4xl font-black text-slate-900 leading-none">{{ projets.length }}</h3>
+                        <p class="text-slate-400 font-bold text-xs mt-3 group-hover:text-pink-600 transition-colors">
+                            Gérer les campagnes →</p>
+                    </div>
+                    <div
+                        class="absolute bottom-0 left-0 right-0 h-1.5 bg-pink-500 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left">
+                    </div>
+                </a>
+
+                <!-- Activities Glass Card -->
+                <a routerLink="/management/activities"
+                    class="group relative overflow-hidden rounded-[2.5rem] bg-white p-7 shadow-xl shadow-slate-200/50 border border-slate-100 transform hover:-translate-y-1 transition-all">
+                    <div class="flex flex-col h-full">
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="p-3 rounded-2xl bg-amber-50 text-amber-600">
+                                <mat-icon class="!text-2xl">auto_awesome</mat-icon>
+                            </div>
+                            <span
+                                class="text-[10px] font-black uppercase tracking-[0.15em] text-slate-400">Activités</span>
+                        </div>
+                        <h3 class="text-4xl font-black text-slate-900 leading-none">{{ activites.length }}</h3>
+                        <p class="text-slate-400 font-bold text-xs mt-3 group-hover:text-amber-600 transition-colors">
+                            Agenda & Events →</p>
+                    </div>
+                    <div
+                        class="absolute bottom-0 left-0 right-0 h-1.5 bg-amber-500 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left">
+                    </div>
+                </a>
+            </div>
+
+            <!-- Central Operational Area -->
+            <div
+                class="bg-white rounded-[3rem] shadow-2xl shadow-teal-200/10 overflow-hidden border border-slate-100 relative mb-12">
+                <!-- List Header -->
+                <div
+                    class="p-8 border-b border-slate-50 flex items-center justify-between bg-gradient-to-r from-slate-50/50 to-transparent">
+                    <div>
+                        <h2 class="text-xl font-black text-slate-900 flex items-center gap-3">
+                            <span class="w-1.5 h-6 bg-teal-600 rounded-full"></span>
+                            Journal des Contributions
+                        </h2>
+                        <p class="text-slate-400 font-bold text-[11px] mt-0.5 uppercase tracking-wide">Flux en temps
+                            réel de votre générosité</p>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <div class="bg-teal-50 px-4 py-2 rounded-2xl flex items-center gap-2">
+                            <mat-icon class="!text-sm text-teal-600">pie_chart</mat-icon>
+                            <span class="text-[10px] font-black text-teal-700 uppercase">{{ totalDons | number:'1.2-2'
+                                }} MRU
+                                TOTAL</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-8">
+                    <!-- Loading Dons -->
+                    <div *ngIf="loadingDons" class="flex flex-col items-center justify-center py-20">
+                        <mat-spinner diameter="35" class="!text-teal-600"></mat-spinner>
+                        <p class="mt-4 font-black text-slate-900 tracking-tighter text-sm">Synchronisation des
+                            transactions...</p>
+                    </div>
+
+                    <!-- Empty State -->
+                    <div *ngIf="!loadingDons && dons.length === 0"
+                        class="flex flex-col items-center justify-center py-20 bg-slate-50/50 rounded-[2.5rem] border-2 border-dashed border-slate-100">
+                        <div class="w-20 h-20 rounded-full bg-white shadow-xl flex items-center justify-center mb-6">
+                            <mat-icon class="!text-4xl text-teal-100">inbox</mat-icon>
+                        </div>
+                        <h3 class="text-xl font-black text-slate-900">Aucun don pour l'instant</h3>
+                        <p class="text-slate-400 font-bold text-sm mt-1 max-w-[280px] text-center">Lancez une nouvelle
+                            campagne pour commencer à collecter des fonds.</p>
+                        <button mat-flat-button color="primary" routerLink="/management/project/new"
+                            class="mt-6 !rounded-2xl !bg-teal-600 !px-8 !py-4 hover:!scale-105 transition-transform font-black">Lancer
+                            mon 1er Projet</button>
+                    </div>
+
+                    <!-- Modern Interactive Table -->
+                    <div *ngIf="!loadingDons && dons.length > 0" class="overflow-x-auto">
+                        <table mat-table [dataSource]="dons" class="w-full">
+                            <!-- Donateur Column -->
+                            <ng-container matColumnDef="donateur">
+                                <th mat-header-cell *matHeaderCellDef
+                                    class="!text-[9px] !font-black !uppercase !tracking-[0.2em] !text-slate-400 !border-none !pb-4">
+                                    Mécène / Donateur</th>
+                                <td mat-cell *matCellDef="let don" class="!border-slate-50 !py-5">
+                                    <div class="flex items-center gap-3">
+                                        <div
+                                            class="w-10 h-10 rounded-[14px] bg-gradient-to-br from-teal-50 to-slate-50 flex items-center justify-center text-teal-600 font-black shadow-sm text-sm">
+                                            {{ don.prenom?.charAt(0).toUpperCase() }}
+                                        </div>
+                                        <div class="flex flex-col">
+                                            <span class="font-black text-slate-800 text-xs tracking-tight">{{ don.prenom
+                                                }} {{ don.nom }}</span>
+                                            <span class="text-[9px] text-slate-400 font-bold italic">{{ don.email
+                                                }}</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </ng-container>
+
+                            <!-- Montant Column -->
+                            <ng-container matColumnDef="montant">
+                                <th mat-header-cell *matHeaderCellDef
+                                    class="!text-[9px] !font-black !uppercase !tracking-[0.2em] !text-slate-400 !border-none !pb-4">
+                                    Valeur</th>
+                                <td mat-cell *matCellDef="let don" class="!border-slate-50 !py-5">
+                                    <div class="flex flex-col">
+                                        <span class="font-black text-teal-700 text-sm tracking-tighter">{{ don.montant |
+                                            number:'1.2-2' }} MRU</span>
+                                        <span
+                                            class="text-[9px] text-slate-400 font-bold uppercase tracking-widest mt-0.5">{{
+                                            getModePaiement(don) }}</span>
+                                    </div>
+                                </td>
+                            </ng-container>
+
+                            <!-- Date Column -->
+                            <ng-container matColumnDef="date">
+                                <th mat-header-cell *matHeaderCellDef
+                                    class="!text-[9px] !font-black !uppercase !tracking-[0.2em] !text-slate-400 !border-none !pb-4">
+                                    Reception</th>
+                                <td mat-cell *matCellDef="let don" class="!border-slate-50 !py-5">
+                                    <div class="flex items-center gap-2 font-black text-slate-500 text-[10px]">
+                                        <mat-icon class="!text-sm h-4 w-4 opacity-50">calendar_today</mat-icon>
+                                        {{ don.date | date:'dd MMM yyyy' }}
+                                    </div>
+                                </td>
+                            </ng-container>
+
+                            <!-- Destination Column -->
+                            <ng-container matColumnDef="destination">
+                                <th mat-header-cell *matHeaderCellDef
+                                    class="!text-[9px] !font-black !uppercase !tracking-[0.2em] !text-slate-400 !border-none !pb-4">
+                                    Allocation</th>
+                                <td mat-cell *matCellDef="let don" class="!border-slate-50 !py-5">
+                                    <div class="flex items-center gap-2.5">
+                                        <div [ngClass]="{
+                                            'bg-pink-50 text-pink-600': getDestination(don) === 'Projet',
+                                            'bg-amber-50 text-amber-600': getDestination(don) === 'Activité',
+                                            'bg-teal-50 text-teal-600': getDestination(don) === 'Organisation'
+                                        }" class="p-2 rounded-xl">
+                                            <mat-icon class="!text-xs h-4 w-4">{{
+                                                getDestination(don) === 'Projet' ? 'hub' :
+                                                getDestination(don) === 'Activité' ? 'stars' : 'corporate_fare'
+                                                }}</mat-icon>
+                                        </div>
+                                        <span class="text-[11px] font-black text-slate-700 tracking-tight">{{
+                                            getDestination(don) }}</span>
+                                    </div>
+                                </td>
+                            </ng-container>
+
+                            <ng-container matColumnDef="modePaiement">
+                                <th mat-header-cell *matHeaderCellDef class="hidden">Mode</th>
+                                <td mat-cell *matCellDef="let don" class="hidden"></td>
+                            </ng-container>
+
+                            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                            <tr mat-row *matRowDef="let row; columns: displayedColumns;"
+                                class="hover:bg-teal-50/30 transition-all cursor-default"></tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Operational Shortcuts Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12 animate-slide-up">
+                <button mat-flat-button routerLink="/management/project/new"
+                    class="!h-32 !rounded-[2rem] bg-white border border-slate-100 !flex !flex-col !items-center !justify-center !gap-3 !shadow-xl hover:!scale-105 transition-all !text-slate-900">
+                    <div class="w-12 h-12 rounded-2xl bg-pink-100 text-pink-600 flex items-center justify-center">
+                        <mat-icon class="!text-2xl">add_circle</mat-icon>
+                    </div>
+                    <span class="font-black text-xs uppercase tracking-tighter">Nouveau Projet</span>
+                </button>
+
+                <button mat-flat-button routerLink="/management/activity/new"
+                    class="!h-32 !rounded-[2rem] bg-white border border-slate-100 !flex !flex-col !items-center !justify-center !gap-3 !shadow-xl hover:!scale-105 transition-all !text-slate-900">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center">
+                        <mat-icon class="!text-2xl">event_available</mat-icon>
+                    </div>
+                    <span class="font-black text-xs uppercase tracking-tighter">Nouvelle Activité</span>
+                </button>
+
+                <button mat-flat-button routerLink="/management/organisation"
+                    class="!h-32 !rounded-[2rem] bg-teal-900 !flex !flex-col !items-center !justify-center !gap-3 !shadow-2xl hover:!pl-4 transition-all !text-white">
+                    <div class="w-12 h-12 rounded-2xl bg-white/10 text-teal-300 flex items-center justify-center">
+                        <mat-icon class="!text-2xl">settings</mat-icon>
+                    </div>
+                    <span class="font-black text-xs uppercase tracking-tighter">Configuration Org</span>
+                </button>
+            </div>
+        </ng-container>
+    </div>
+</div>
